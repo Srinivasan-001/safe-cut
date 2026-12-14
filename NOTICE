@@ -1,0 +1,14 @@
+SAFE-CUT
+Copyright 2026 Srinivasan B
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+SAFE-CUT runs on, and is built with, the QNX(R) Software Development Platform
+8.0. QNX and the QNX SDP are products and trademarks of BlackBerry Limited and
+its subsidiaries. No part of the QNX SDP, its headers, libraries, binaries or
+target images is included in or redistributed with this repository. Building
+SAFE-CUT requires your own QNX SDP 8.0 installation and licence.
+
+secpol/learned/ and the results*/ directories contain output produced by
+running SAFE-CUT and QNX tools (secpolgenerate) on a QNX 8.0 target. They are
+included as evidence of the measured results.

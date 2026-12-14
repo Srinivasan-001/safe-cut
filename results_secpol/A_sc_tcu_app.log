@@ -1,0 +1,6 @@
+secpol type id 42
+[    27.699] sc_tcu_app: ready (ATTACK mode)
+[    27.700] sc_tcu_app: DATA_UPLINK -> OK
+[    27.700] sc_tcu_app: BRAKE_STATUS -> OK
+[    27.700] sc_tcu_app: IMMOBILIZE (attack) -> Resource busy
+[    28.202] sc_tcu_app: IMMOBILIZE (attack) -> Operation not permitted

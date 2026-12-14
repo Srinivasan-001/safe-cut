@@ -1,0 +1,23 @@
+zones,arcs,vertices,compromised,result,cut_arcs,verified,median_us,p99_us,max_us
+1,7,21,telematics,CUT,1,yes,1.7,2.9,97.1
+1,7,21,gateway,CUT,2,yes,2.0,3.1,11.7
+1,7,21,zone-0 controller,CONFLICT,0,yes,1.5,3.8,15.1
+2,12,33,telematics,CUT,1,yes,2.0,2.5,100.6
+2,12,33,gateway,CUT,4,yes,3.6,4.8,10.6
+2,12,33,zone-0 controller,CONFLICT,0,yes,1.6,1.9,7.8
+5,27,69,telematics,CUT,1,yes,5.4,14.4,90.8
+5,27,69,gateway,CUT,10,yes,25.9,156.6,1749.6
+5,27,69,zone-0 controller,CONFLICT,0,yes,4.3,71.4,1109.8
+10,52,129,telematics,CUT,1,yes,18.2,90.7,572.4
+10,52,129,gateway,CUT,20,yes,175.5,476.9,782.0
+10,52,129,zone-0 controller,CONFLICT,0,yes,13.9,22.6,79.9
+20,102,249,telematics,CUT,1,yes,68.4,253.9,391.9
+20,102,249,gateway,CUT,40,yes,1000.9,2041.8,2382.3
+20,102,249,zone-0 controller,CONFLICT,0,yes,51.5,181.4,322.6
+40,202,489,telematics,CUT,1,yes,216.3,574.1,770.3
+40,202,489,gateway,CUT,80,yes,7083.3,14044.9,15777.6
+40,202,489,zone-0 controller,CONFLICT,0,yes,157.8,540.0,1738.1
+80,402,969,telematics,CUT,1,yes,1334.1,3032.9,3858.1
+80,402,969,gateway,CUT,160,yes,51244.7,88411.0,93861.7
+80,402,969,zone-0 controller,CONFLICT,0,yes,1413.4,2937.4,3995.0
+deployed,18,46,sc_tcu_app,CUT,1,yes,2.6,3.4,19.5

@@ -1,0 +1,118 @@
+[     2.784] sc_launchd: ready (privileged), operator uid 1000, directory /data/safecut, security policy in force
+[    10.685] sc_launchd: all nodes stopped
+[    10.690] sc_launchd: started sc_resp_mgr pid 733212 uid 2010
+[    11.693] sc_launchd: started sc_brake_rm pid 745496 uid 2003
+[    11.695] sc_launchd: started sc_steer_rm pid 745498 uid 2004
+[    11.697] sc_launchd: started sc_modem_rm pid 745501 uid 2005
+[    12.701] sc_launchd: started sc_aeb pid 757790 uid 2002
+[    12.706] sc_launchd: started sc_ecall pid 757791 uid 2006
+[    13.712] sc_launchd: started sc_ids pid 765984 uid 2009
+[    13.715] sc_launchd: started sc_sensor_sim pid 765985 uid 2001
+[    13.722] sc_launchd: started sc_tcu_app pid 765987 uid 2007
+[    13.724] sc_launchd: started sc_infotainment pid 765989 uid 2008
+[    13.724] sc_launchd: START flags=0x1 crash=0: No error
+[    17.059] sc_launchd: sc_brake_rm (pid 745496) killed by signal 15
+[    17.059] sc_launchd: sc_steer_rm (pid 745498) killed by signal 15
+[    17.059] sc_launchd: sc_resp_mgr (pid 733212) killed by signal 15
+[    17.059] sc_launchd: sc_modem_rm (pid 745501) killed by signal 15
+[    17.060] sc_launchd: sc_aeb (pid 757790) killed by signal 15
+[    17.060] sc_launchd: sc_ecall (pid 757791) killed by signal 15
+[    17.060] sc_launchd: sc_ids (pid 765984) killed by signal 15
+[    17.060] sc_launchd: sc_sensor_sim (pid 765985) killed by signal 15
+[    17.060] sc_launchd: sc_tcu_app (pid 765987) killed by signal 15
+[    17.060] sc_launchd: sc_infotainment (pid 765989) killed by signal 15
+[    17.111] sc_launchd: all nodes stopped
+[    17.255] sc_launchd: all nodes stopped
+[    17.331] sc_launchd: all nodes stopped
+[    17.335] sc_launchd: started sc_resp_mgr pid 1118235 uid 2010
+[    18.338] sc_launchd: started sc_brake_rm pid 1122332 uid 2003
+[    18.339] sc_launchd: started sc_steer_rm pid 1122333 uid 2004
+[    18.341] sc_launchd: started sc_modem_rm pid 1122334 uid 2005
+[    19.344] sc_launchd: started sc_aeb pid 1134623 uid 2002
+[    19.346] sc_launchd: started sc_ecall pid 1134624 uid 2006
+[    20.350] sc_launchd: started sc_ids pid 1142817 uid 2009
+[    20.352] sc_launchd: started sc_sensor_sim pid 1142818 uid 2001
+[    20.354] sc_launchd: started sc_tcu_app pid 1142819 uid 2007
+[    20.356] sc_launchd: started sc_infotainment pid 1142821 uid 2008
+[    20.356] sc_launchd: START flags=0x1 crash=12: No error
+[    34.564] sc_launchd: sc_resp_mgr (pid 1118235) killed by signal 15
+[    34.565] sc_launchd: sc_brake_rm (pid 1122332) killed by signal 15
+[    34.565] sc_launchd: sc_steer_rm (pid 1122333) killed by signal 15
+[    34.565] sc_launchd: sc_modem_rm (pid 1122334) killed by signal 15
+[    34.565] sc_launchd: sc_aeb (pid 1134623) killed by signal 15
+[    34.565] sc_launchd: sc_ecall (pid 1134624) killed by signal 15
+[    34.565] sc_launchd: sc_ids (pid 1142817) killed by signal 15
+[    34.565] sc_launchd: sc_sensor_sim (pid 1142818) killed by signal 15
+[    34.566] sc_launchd: sc_tcu_app (pid 1142819) killed by signal 15
+[    34.566] sc_launchd: sc_infotainment (pid 1142821) killed by signal 15
+[    34.617] sc_launchd: all nodes stopped
+[    35.746] sc_launchd: all nodes stopped
+[    35.749] sc_launchd: started sc_resp_mgr pid 1626139 uid 2010
+[    36.753] sc_launchd: started sc_brake_rm pid 1630236 uid 2003
+[    36.755] sc_launchd: started sc_steer_rm pid 1630237 uid 2004
+[    36.757] sc_launchd: started sc_modem_rm pid 1630238 uid 2005
+[    37.760] sc_launchd: started sc_aeb pid 1642527 uid 2002
+[    37.762] sc_launchd: started sc_ecall pid 1642528 uid 2006
+[    38.765] sc_launchd: started sc_ids pid 1650721 uid 2009
+[    38.766] sc_launchd: started sc_sensor_sim pid 1650722 uid 2001
+[    38.768] sc_launchd: started sc_tcu_app pid 1650723 uid 2007
+[    38.770] sc_launchd: started sc_infotainment pid 1650724 uid 2008
+[    38.770] sc_launchd: START flags=0x2 crash=0: No error
+[    40.339] sc_launchd: killed helper pid 1675290 of sc_tcu_app for the response manager
+[    48.952] sc_launchd: sc_resp_mgr (pid 1626139) killed by signal 15
+[    48.952] sc_launchd: sc_brake_rm (pid 1630236) killed by signal 15
+[    48.952] sc_launchd: sc_steer_rm (pid 1630237) killed by signal 15
+[    48.952] sc_launchd: sc_modem_rm (pid 1630238) killed by signal 15
+[    48.952] sc_launchd: sc_aeb (pid 1642527) killed by signal 15
+[    48.953] sc_launchd: sc_ecall (pid 1642528) killed by signal 15
+[    48.953] sc_launchd: sc_ids (pid 1650721) killed by signal 15
+[    48.953] sc_launchd: sc_sensor_sim (pid 1650722) killed by signal 15
+[    48.953] sc_launchd: sc_tcu_app (pid 1650723) killed by signal 15
+[    48.953] sc_launchd: sc_infotainment (pid 1650724) killed by signal 15
+[    49.004] sc_launchd: all nodes stopped
+[    50.126] sc_launchd: all nodes stopped
+[    50.130] sc_launchd: started sc_resp_mgr pid 2080795 uid 2010
+[    51.136] sc_launchd: started sc_brake_rm pid 2084892 uid 2003
+[    51.137] sc_launchd: started sc_steer_rm pid 2084893 uid 2004
+[    51.138] sc_launchd: started sc_modem_rm pid 2084894 uid 2005
+[    52.142] sc_launchd: started sc_aeb pid 2097183 uid 2002
+[    52.144] sc_launchd: started sc_ecall pid 2097184 uid 2006
+[    53.147] sc_launchd: started sc_ids pid 2105377 uid 2009
+[    53.148] sc_launchd: started sc_sensor_sim pid 2105378 uid 2001
+[    53.150] sc_launchd: started sc_tcu_app pid 2105379 uid 2007
+[    53.155] sc_launchd: started sc_infotainment pid 2105380 uid 2008
+[    53.155] sc_launchd: START flags=0x4 crash=22: No error
+[    78.320] sc_launchd: sc_resp_mgr (pid 2080795) killed by signal 15
+[    78.320] sc_launchd: sc_brake_rm (pid 2084892) killed by signal 15
+[    78.321] sc_launchd: sc_steer_rm (pid 2084893) killed by signal 15
+[    78.321] sc_launchd: sc_modem_rm (pid 2084894) killed by signal 15
+[    78.321] sc_launchd: sc_aeb (pid 2097183) killed by signal 15
+[    78.321] sc_launchd: sc_ecall (pid 2097184) killed by signal 15
+[    78.321] sc_launchd: sc_ids (pid 2105377) killed by signal 15
+[    78.321] sc_launchd: sc_sensor_sim (pid 2105378) killed by signal 15
+[    78.321] sc_launchd: sc_tcu_app (pid 2105379) killed by signal 15
+[    78.321] sc_launchd: sc_infotainment (pid 2105380) killed by signal 15
+[    78.373] sc_launchd: all nodes stopped
+[    79.493] sc_launchd: all nodes stopped
+[    79.498] sc_launchd: started sc_resp_mgr pid 2445339 uid 2010
+[    80.502] sc_launchd: started sc_brake_rm pid 2449436 uid 2003
+[    80.504] sc_launchd: started sc_steer_rm pid 2449437 uid 2004
+[    80.506] sc_launchd: started sc_modem_rm pid 2449438 uid 2005
+[    81.510] sc_launchd: started sc_aeb pid 2461727 uid 2002
+[    81.511] sc_launchd: started sc_ecall pid 2461728 uid 2006
+[    82.514] sc_launchd: started sc_ids pid 2469921 uid 2009
+[    82.515] sc_launchd: started sc_sensor_sim pid 2469922 uid 2001
+[    82.517] sc_launchd: started sc_tcu_app pid 2469923 uid 2007
+[    82.519] sc_launchd: started sc_infotainment pid 2469924 uid 2008
+[    82.519] sc_launchd: START flags=0x10 crash=0: No error
+[    90.646] sc_launchd: sc_resp_mgr (pid 2445339) killed by signal 15
+[    90.646] sc_launchd: sc_brake_rm (pid 2449436) killed by signal 15
+[    90.646] sc_launchd: sc_steer_rm (pid 2449437) killed by signal 15
+[    90.646] sc_launchd: sc_modem_rm (pid 2449438) killed by signal 15
+[    90.646] sc_launchd: sc_aeb (pid 2461727) killed by signal 15
+[    90.646] sc_launchd: sc_ecall (pid 2461728) killed by signal 15
+[    90.646] sc_launchd: sc_ids (pid 2469921) killed by signal 15
+[    90.646] sc_launchd: sc_sensor_sim (pid 2469922) killed by signal 15
+[    90.646] sc_launchd: sc_tcu_app (pid 2469923) killed by signal 15
+[    90.646] sc_launchd: sc_infotainment (pid 2469924) killed by signal 15
+[    90.698] sc_launchd: all nodes stopped

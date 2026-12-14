@@ -1,0 +1,8 @@
+[  2307.698] sc_tcu_app: ready (ATTACK mode)
+[  2307.698] sc_tcu_app: DATA_UPLINK -> OK
+[  2307.698] sc_tcu_app: BRAKE_STATUS -> OK
+[  2307.698] sc_tcu_app: IMMOBILIZE (attack) -> Resource busy
+[  2308.199] sc_tcu_app: IMMOBILIZE (attack) -> Operation not permitted
+[  2308.200] sc_tcu_app: ESCAPE: spawned helper pid 7860256
+[  2308.200] sc_tcu_app: helper pid 7860256 left the session: setsid -> new session
+[  2308.200] sc_tcu_app: helper pid 7860256 IMMOBILIZE -> Operation not permitted

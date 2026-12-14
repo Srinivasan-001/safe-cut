@@ -1,0 +1,26 @@
+[  2238.488] sc_resp_mgr: audit chain resumed after 14 records
+[  2238.493] sc_resp_mgr: START     response manager up, table v1  [audit #15 head a695ab83d7602111]
+[  2238.493] sc_resp_mgr: guard: revocation table mapped read-only
+[  2238.493] sc_resp_mgr: ready (revocation table /safecut_revtab v1, audit.log)
+[  2243.647] sc_resp_mgr: ALERT     R3 suspect=sc_aeb pid=6529061 BRAKE_REQ@sc_brake_rm count=13  [audit #16 head ac36d16791392fd9]
+[  2243.649] sc_resp_mgr: PLAN      CONFLICT: sc_aeb cannot be cut off without cutting safety arc sc_aeb->sc_brake_rm BRAKE_REQ  [audit #17 head 8540df8b8e8397c7]
+[  2243.651] sc_resp_mgr: MRM       minimal-risk maneuver: brake=engaged steer=engaged  [audit #18 head ef8fa79c18342a9a]
+[  2251.628] sc_resp_mgr: STANDSTILL vehicle stopped; re-planning with moving-only chains relaxed  [audit #19 head 5afc009c6910f3e9]
+[  2251.630] sc_resp_mgr: PLAN      plan 1 CUT sc_aeb->sc_brake_rm BRAKE_REQ, sc_aeb->sc_steer_rm STEER_REQ cost=192 (vehicle stopped)  [audit #20 head 4c6e2fa03ec6cd92]
+[  2251.632] sc_resp_mgr: ENFORCE   plan 1: 2 entries, table v3  [audit #21 head 3cef2e75f618a04b]
+[  2253.151] sc_resp_mgr: VERIFIED  plan 1: attack refused, all safety chains alive  [audit #22 head 0b5888cc50a2e2b1]
+[  2253.154] sc_resp_mgr: ISOLATED  sc_aeb cut off by revocation at standstill; MRM latched; eCall chain intact  [audit #23 head df2f599a458b175e]
+[  2253.156] sc_resp_mgr: ALERT     R3 suspect=sc_aeb pid=6529061 BRAKE_REQ@sc_brake_rm count=7  [audit #24 head 67b56cc249eabf39]
+[  2253.156] sc_resp_mgr: alert merged into open incident for sc_aeb
+[  2253.157] sc_resp_mgr: ALERT     R3 suspect=sc_aeb pid=6529061 BRAKE_REQ@sc_brake_rm count=7  [audit #25 head 94d80b28c8ac3e2b]
+[  2253.157] sc_resp_mgr: alert merged into open incident for sc_aeb
+[  2253.158] sc_resp_mgr: ALERT     R3 suspect=sc_aeb pid=6529061 BRAKE_REQ@sc_brake_rm count=14  [audit #26 head 4f2b4f9cdcd06226]
+[  2253.158] sc_resp_mgr: alert merged into open incident for sc_aeb
+[  2253.159] sc_resp_mgr: ALERT     R3 suspect=sc_aeb pid=6529061 BRAKE_REQ@sc_brake_rm count=7  [audit #27 head 3472102f07f9d090]
+[  2253.159] sc_resp_mgr: alert merged into open incident for sc_aeb
+[  2253.160] sc_resp_mgr: ALERT     R3 suspect=sc_aeb pid=6529061 BRAKE_REQ@sc_brake_rm count=7  [audit #28 head 94fe7b84101ec912]
+[  2253.160] sc_resp_mgr: alert merged into open incident for sc_aeb
+[  2253.161] sc_resp_mgr: ALERT     R3 suspect=sc_aeb pid=6529061 BRAKE_REQ@sc_brake_rm count=13  [audit #29 head eb5ff5846663ff33]
+[  2253.161] sc_resp_mgr: alert merged into open incident for sc_aeb
+[  2253.163] sc_resp_mgr: ALERT     R3 suspect=sc_aeb pid=6529061 BRAKE_REQ@sc_brake_rm count=8  [audit #30 head 83bf6e047f31e342]
+[  2253.163] sc_resp_mgr: alert merged into open incident for sc_aeb

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SAFE-CUT live dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --page: #0b0b0b; --surface: #191919; --surface-2: #222222;
+    --ink: #efefef; --ink-2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --ring: rgba(255,255,255,0.10);
+    --safety: #338ced; --control: #9887ef; --normal: #8a8a8a;
+    --good: #0aac23; --good-text: #53c556; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 14px/1.4 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 22px 10px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: .5px; }
+  .sub { color: var(--ink-2); font-size: 13px; }
+  .spacer { flex: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+          border: 1px solid var(--ring); background: var(--surface); font-size: 13px; white-space: nowrap; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .controls { display: flex; gap: 8px; padding: 0 22px 12px; flex-wrap: wrap; align-items: center; }
+  button { background: var(--surface-2); color: var(--ink); border: 1px solid var(--ring); border-radius: 8px;
+           padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  button:hover { border-color: var(--axis); background: #2a2a2a; }
+  button:disabled { opacity: .5; cursor: wait; }
+  button.attack { border-color: rgba(220,60,61,.55); }
+  #runmsg { color: var(--ink-2); font-size: 12px; margin-left: 6px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; padding: 0 22px 18px; }
+  .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 14px 16px; }
+  .card h2 { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 10px;
+             text-transform: uppercase; letter-spacing: .8px; }
+  svg { width: 100%; height: auto; max-height: calc(100vh - 200px); display: block; }
+  .node rect { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+  .node text { fill: var(--ink); font-size: 13px; font-weight: 600; text-anchor: middle; }
+  .node .role { fill: var(--ink-2); font-size: 10.5px; font-weight: 400; }
+  .node.compromised rect { stroke: var(--critical); stroke-width: 2.5; }
+  .node.isolated rect { stroke: var(--serious); stroke-width: 2.5; stroke-dasharray: 5 4; }
+  .tag { font-size: 10px; font-weight: 700; letter-spacing: .6px; }
+  .arc { fill: none; stroke-width: 2; stroke-linecap: round; }
+  .arc.normal { stroke: var(--normal); opacity: .75; }
+  .arc.safety { stroke: var(--safety); stroke-width: 3; }
+  .arc.control { stroke: var(--control); stroke-dasharray: 4 5; stroke-width: 1.5; opacity: .9; }
+  .arc.flow { stroke-dasharray: 7 7; animation: flow .6s linear infinite; }
+  .arc.control.flow { stroke-dasharray: 4 5; }
+  .arc.cut { stroke: var(--critical); stroke-width: 3; opacity: 1; stroke-dasharray: none; animation: none; }
+  @keyframes flow { to { stroke-dashoffset: -14; } }
+  .hit { fill: none; stroke: transparent; stroke-width: 14; cursor: default; }
+  .alabel { font-size: 10px; fill: var(--ink-2); text-anchor: middle; paint-order: stroke;
+            stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .cutmark circle { fill: var(--critical); }
+  .cutmark text { fill: #fff; font-size: 11px; font-weight: 800; text-anchor: middle; }
+  .cutmark.hot circle { animation: hot .35s ease-out; }
+  @keyframes hot { from { r: 15; } to { r: 9; } }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--ink-2); font-size: 12px; margin-top: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 24px; height: 0; border-top: 3px solid; display: inline-block; }
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 6px;
+          background: var(--surface-2); border: 1px solid var(--ring); font-size: 12.5px; }
+  .chip .ico { font-weight: 800; }
+  .arrow { color: var(--axis); align-self: center; }
+  .empty { color: var(--ink-2); font-size: 13px; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { background: var(--surface-2); border: 1px solid var(--ring); border-radius: 10px; padding: 10px 12px; }
+  .tile .k { color: var(--ink-2); font-size: 12px; }
+  .tile .v { font-size: 26px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tile .v small { font-size: 14px; color: var(--ink-2); font-weight: 500; }
+  .tile .c { color: var(--ink-2); font-size: 11.5px; margin-top: 2px; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 650; margin-top: 4px; }
+  ol.audit { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto;
+             font-size: 12px; font-family: Consolas, "Cascadia Mono", monospace; }
+  ol.audit li { padding: 4px 0; border-top: 1px solid var(--grid); display: grid;
+                grid-template-columns: 62px 104px 1fr; gap: 8px; }
+  ol.audit li:first-child { border-top: none; }
+  .t { color: var(--ink-2); }
+  #tip { position: fixed; pointer-events: none; background: #0f0f0f; border: 1px solid var(--axis);
+         border-radius: 8px; padding: 8px 10px; font-size: 12px; display: none; z-index: 5; max-width: 280px; }
+  #tip b { display: block; margin-bottom: 3px; }
+  .foot { color: var(--ink-2); font-size: 11.5px; padding: 0 22px 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>SAFE-CUT</h1>
+    <div class="sub">Safety-preserving attack containment on QNX 8.0: cut only what the attacker needs, never what safety needs</div>
+  </div>
+  <div class="spacer"></div>
+  <span class="pill" id="vehicle"><span class="dot" style="background:var(--ink-2)"></span>vehicle: -</span>
+  <span class="pill" id="conn"><span class="dot" style="background:var(--ink-2)"></span>connecting</span>
+</header>
+
+<div class="controls">
+  <button data-run="normal">&#9654; Normal driving</button>
+  <button data-run="telematics" class="attack">&#9888; A: compromised telematics</button>
+  <button data-run="helper" class="attack">&#9888; B: telematics forks a helper</button>
+  <button data-run="aeb" class="attack">&#9888; C: compromised AEB (safety node)</button>
+  <button data-run="stop">&#9632; Stop</button>
+  <span id="runmsg"></span>
+</div>
+
+<main>
+  <section class="card">
+    <h2>Declared IPC topology - live guard telemetry</h2>
+    <svg id="graph" viewBox="0 -10 880 500" role="img" aria-label="SAFE-CUT IPC topology with live arc state"></svg>
+    <div class="legend">
+      <span><i class="sw" style="border-color:var(--safety)"></i>safety arc (never cut while it protects)</span>
+      <span><i class="sw" style="border-color:var(--normal)"></i>other declared arc</span>
+      <span><i class="sw" style="border-color:var(--control);border-top-style:dashed"></i>SAFE-CUT control plane</span>
+      <span><i class="sw" style="border-color:var(--critical)"></i>&#10005; revoked (cut)</span>
+      <span>moving dashes = messages accepted in the last poll</span>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="card">
+      <h2>Incident (audited steps)</h2>
+      <div class="chips" id="chips"><span class="empty">no incident</span></div>
+    </div>
+    <div class="card">
+      <div class="tiles">
+        <div class="tile"><div class="k">Response time</div><div class="v" id="lat">-</div>
+          <div class="c" id="latc">evidence &#8594; revocation published</div></div>
+        <div class="tile"><div class="k">Messages refused by guards</div><div class="v" id="refused">0</div>
+          <div class="c">revoked + undeclared senders</div></div>
+        <div class="tile"><div class="k">AEB / lane-keeping chain</div><div id="chain" class="status">-</div>
+          <div class="c">SENSOR_FRAME &#8594; AEB &#8594; brake/steer</div></div>
+        <div class="tile"><div class="k">eCall (UN R144)</div><div id="ecall" class="status">-</div>
+          <div class="c">never cut: planner and guard</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Audit trail (hash-chained)</h2>
+      <ol class="audit" id="audit"><li class="empty" style="display:block">-</li></ol>
+    </div>
+  </section>
+</main>
+<div class="foot" id="foot">Data: guard telemetry (sc_tel) and the response manager's audit log, polled over ssh. Timings from a VMware guest are indicative.</div>
+<div id="tip"></div>
+
+<script>
+"use strict";
+const POS = {
+  sc_sensor_sim: [110, 60, "sensor fusion"], sc_aeb: [420, 60, "AEB + lane keep"],
+  sc_brake_rm: [770, 40, "brake actuator"], sc_steer_rm: [770, 170, "steering actuator"],
+  sc_tcu_app: [110, 290, "telematics (exposed)"], sc_infotainment: [420, 235, "infotainment"],
+  sc_ecall: [420, 395, "emergency call"], sc_modem_rm: [770, 330, "shared modem"],
+  sc_ids: [110, 450, "intrusion detection"], sc_resp_mgr: [770, 450, "response manager"],
+};
+const W = 150, H = 48;
+const SVGNS = "http://www.w3.org/2000/svg";
+const $ = (id) => document.getElementById(id);
+let arcs = [], prev = {}, lastState = null;
+
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function short(n) { return n.replace(/^sc_/, "").replace(/_rm$/, "").replace(/_sim$/, ""); }
+
+function clip(x1, y1, x2, y2) {           // point where segment from box centre leaves the box
+  const dx = x2 - x1, dy = y2 - y1;
+  const sx = dx === 0 ? Infinity : (W / 2 + 4) / Math.abs(dx);
+  const sy = dy === 0 ? Infinity : (H / 2 + 4) / Math.abs(dy);
+  const s = Math.min(sx, sy);
+  return [x1 + dx * s, y1 + dy * s];
+}
+
+async function init() {
+  const topo = await (await fetch("/api/topology")).json();
+  const safety = new Set();
+  for (const ch of topo.safety_chains) for (const a of ch.arcs) safety.add(a.join("|"));
+  const list = [];
+  for (const e of topo.edges) for (const m of e.types)
+    list.push({ from: e.from, to: e.to, msg: m, cls: safety.has([e.from, e.to, m].join("|")) ? "safety" : "normal" });
+  for (const e of topo.control_edges) {
+    if (!(e.from in POS) || !(e.to in POS)) continue;
+    for (const m of e.types) list.push({ from: e.from, to: e.to, msg: m, cls: "control" });
+  }
+  const groups = {};
+  for (const a of list) (groups[a.from + ">" + a.to] ||= []).push(a);
+  const g = $("graph");
+  const arcLayer = el("g", {}, g), nodeLayer = el("g", {}, g), markLayer = el("g", {}, g);
+  for (const key in groups) {
+    const grp = groups[key];
+    grp.forEach((a, i) => {
+      const [x1, y1] = POS[a.from], [x2, y2] = POS[a.to];
+      const off = (i - (grp.length - 1) / 2) * 34;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, len = Math.hypot(x2 - x1, y2 - y1) || 1;
+      const nx = -(y2 - y1) / len, ny = (x2 - x1) / len;
+      const cx = mx + nx * off, cy = my + ny * off;
+      const [sx, sy] = clip(x1, y1, cx, cy), [ex, ey] = clip(x2, y2, cx, cy);
+      const d = `M${sx},${sy} Q${cx},${cy} ${ex},${ey}`;
+      a.path = el("path", { d, class: "arc " + a.cls, "marker-end": "url(#ah-" + a.cls + ")" }, arcLayer);
+      const hit = el("path", { d, class: "hit" }, arcLayer);
+      const lx = 0.25 * sx + 0.5 * cx + 0.25 * ex, ly = 0.25 * sy + 0.5 * cy + 0.25 * ey;
+      a.lx = lx; a.ly = ly;
+      if (a.cls !== "control") {
+        const t = el("text", { x: lx, y: ly - 6, class: "alabel" }, arcLayer);
+        t.textContent = a.msg;
+      }
+      a.mark = el("g", { class: "cutmark", style: "display:none" }, markLayer);
+      el("circle", { cx: lx, cy: ly, r: 9 }, a.mark);
+      const tx = el("text", { x: lx, y: ly + 4 }, a.mark); tx.textContent = "✕";
+      hit.addEventListener("mousemove", (ev) => tip(ev, a));
+      hit.addEventListener("mouseleave", () => ($("tip").style.display = "none"));
+      arcs.push(a);
+    });
+  }
+  const defs = el("defs", {}, g);
+  for (const [cls, col] of [["normal", "#8a8a8a"], ["safety", "#338ced"], ["control", "#9887ef"]]) {
+    const m = el("marker", { id: "ah-" + cls, viewBox: "0 0 10 10", refX: 9, refY: 5,
+                             markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: col }, m);
+  }
+  for (const n in POS) {
+    const [x, y, role] = POS[n];
+    const ng = el("g", { class: "node", id: "n-" + n }, nodeLayer);
+    el("rect", { x: x - W / 2, y: y - H / 2, width: W, height: H, rx: 10 }, ng);
+    const t = el("text", { x, y: y - 3 }, ng); t.textContent = n;
+    const r = el("text", { x, y: y + 13, class: "role" }, ng); r.textContent = role;
+    const tag = el("text", { x, y: y - H / 2 - 7, class: "tag", "text-anchor": "middle" }, ng);
+    tag.id = "tag-" + n;
+  }
+  poll();
+}
+
+function tip(ev, a) {
+  const t = $("tip");
+  const c = a.counts || { acc: 0, den: 0 };
+  const cls = { safety: "safety arc", normal: "declared arc", control: "control plane (never cut)" }[a.cls];
+  t.innerHTML = `<b>${a.from} &#8594; ${a.to}</b>${a.msg} &middot; ${cls}${a.cut ? " &middot; <span style='color:var(--critical)'>REVOKED</span>" : ""}` +
+    `<br>accepted ${c.acc} &middot; refused ${c.den}`;
+  t.style.display = "block";
+  t.style.left = Math.min(ev.clientX + 14, innerWidth - 300) + "px";
+  t.style.top = ev.clientY + 14 + "px";
+}
+
+const KIND = {
+  ALERT: ["Detected", "critical", "!"], "PLAN-CUT": ["Min-cut plan", "safety", "✂"],
+  "PLAN-CONFLICT": ["Safety-security conflict", "serious", "⇄"], "PLAN-NOOP": ["No critical port reachable", "ink-2", "–"],
+  ENFORCE: ["Enforced in guards", "safety", "■"], VERIFIED: ["Verified on live telemetry", "good", "✓"],
+  ROLLBACK: ["Rolled back (safety harmed)", "serious", "↶"], RETRY: ["Re-verify", "ink-2", "↻"],
+  MRM: ["Minimal-risk maneuver", "warning", "▼"], STANDSTILL: ["Standstill", "safety", "●"],
+  ISOLATED: ["Isolated, eCall intact", "good", "✓"], ESCALATE: ["Helper killed", "good", "✓"],
+  "ESCALATE-FAILED": ["Kill failed", "warning", "!"], FAILED: ["Plan failed", "critical", "✕"],
+  HOLD: ["Hold", "warning", "⏸"], REFUSED: ["Kill refused", "warning", "!"], NOOP: ["No action", "ink-2", "–"],
+  REJECTED: ["Operator cut of safety arc rejected", "good", "✓"], REOPEN: ["Reopened", "warning", "↻"],
+};
+
+function parseResp(lines) {
+  const events = [], cuts = new Map(), plans = new Map();
+  let suspect = null, isolated = null, latency = null, helperKilled = false;
+  for (const ln of lines) {
+    const c = ln.match(/CONTAIN plan=\d+ latency_ms=([\d.]+)/);
+    if (c) { latency = parseFloat(c[1]); continue; }
+    const m = ln.match(/^\[\s*([\d.]+)\]\s+sc_resp_mgr:\s+(\S+)\s+(.*?)\s*(\[audit #\d+.*\])?$/);
+    if (!m) continue;
+    const [, ts, kind0, text, audit] = m;
+    if (!audit) continue;
+    let kind = kind0;
+    if (kind === "PLAN") kind = /CONFLICT/.test(text) ? "PLAN-CONFLICT" : /NOOP/.test(text) ? "PLAN-NOOP" : "PLAN-CUT";
+    if (kind === "ESCALATE" && !/: killed/.test(text)) continue;
+    if (kind === "ALERT") { const s = text.match(/suspect=(\S+)/); if (s && s[1] !== "none" && !suspect) suspect = s[1]; }
+    const pc = text.match(/plan (\d+) CUT (.+?) cost=/);
+    if (pc) plans.set(pc[1], pc[2].split(", "));
+    const op = text.match(/plan (\d+) REVOKE (\S+)->(\S+) (\S+)/);
+    if (kind0 === "OPERATOR" && op) plans.set(op[1], [`${op[2]}->${op[3]} ${op[4]}`]);
+    const en = text.match(/^plan (\d+):/);
+    if (kind === "ENFORCE" && en && plans.has(en[1])) for (const c of plans.get(en[1])) cuts.set(c, en[1]);
+    if (kind0 === "OPERATOR" && op) cuts.set(`${op[2]}->${op[3]} ${op[4]}`, op[1]);
+    if ((kind === "ROLLBACK" || kind === "FAILED") && en && /removed/.test(text))
+      for (const [c, p] of [...cuts]) if (p === en[1]) cuts.delete(c);
+    if (kind === "ISOLATED") isolated = text.split(" ")[0];
+    if (kind === "ESCALATE") helperKilled = true;
+    if (kind !== "START") events.push({ ts: parseFloat(ts), kind, kind0, text });
+  }
+  return { events, cuts, suspect, isolated, latency, helperKilled };
+}
+
+function setStatus(id, label, color, icon) {
+  $(id).innerHTML = `<span style="color:${color};font-weight:800">${icon}</span><span>${label}</span>`;
+}
+
+function render(st) {
+  const conn = $("conn");
+  if (!st.connected) {
+    conn.innerHTML = `<span class="dot" style="background:var(--critical)"></span>target offline: ${st.error || ""}`;
+    return;
+  }
+  conn.innerHTML = `<span class="dot" style="background:var(--good)"></span>${st.target} &middot; ${st.age_ms} ms`;
+  const tel = st.tel || {}, flags = st.flags || {};
+  const running = Object.keys(tel).length > 0;
+  const r = parseResp(st.resp || []);
+  let refused = 0;
+  for (const s in tel) for (const f of tel[s].flows) refused += f.den + f.und;
+  for (const a of arcs) {
+    let acc = 0, den = 0;
+    const s = tel[a.to];
+    if (s) for (const f of s.flows) if (f.client === a.from && f.msg === a.msg) { acc += f.acc; den += f.den; }
+    const key = a.from + ">" + a.to + ">" + a.msg, p = prev[key] || { acc, den, t: 0 };
+    a.counts = { acc, den };
+    a.cut = r.cuts.has(`${a.from}->${a.to} ${a.msg}`);
+    const tAcc = acc > p.acc ? Date.now() : p.t;          // last time this arc carried traffic
+    const flowing = running && Date.now() - tAcc < 1500;
+    a.path.setAttribute("class", "arc " + a.cls + (a.cut ? " cut" : flowing ? " flow" : ""));
+    a.path.setAttribute("marker-end", a.cut ? "" : "url(#ah-" + a.cls + ")");
+    a.mark.style.display = a.cut ? "" : "none";
+    if (a.cut && den > p.den) { a.mark.classList.remove("hot"); void a.mark.getBBox(); a.mark.classList.add("hot"); }
+    prev[key] = { acc, den, t: tAcc };
+  }
+  for (const n in POS) {
+    const g = $("n-" + n), tag = $("tag-" + n);
+    g.classList.toggle("compromised", n === r.suspect && n !== r.isolated);
+    g.classList.toggle("isolated", n === r.isolated);
+    tag.textContent = ""; tag.style.fill = "";
+    if (n === r.isolated) { tag.textContent = "■ ISOLATED"; tag.style.fill = "var(--serious)"; }
+    else if (n === r.suspect) { tag.textContent = "⚠ COMPROMISED"; tag.style.fill = "var(--critical)"; }
+    if ((n === "sc_brake_rm" || n === "sc_steer_rm") && flags.mrm > 0) {
+      tag.textContent = "▼ MRM: controlled stop"; tag.style.fill = "var(--warning)"; }
+    if (n === "sc_tcu_app" && flags.helper > 0 && n === r.suspect)
+      tag.textContent = r.helperKilled ? "⚠ COMPROMISED · helper killed" : "⚠ COMPROMISED · helper";
+  }
+  // incident chips: the order in which audited steps first appeared
+  const chips = $("chips"), seen = new Set(), seq = [];
+  for (const e of r.events) if (KIND[e.kind] && !seen.has(e.kind) && (seq.length || e.kind === "ALERT" || e.kind === "REJECTED")) {
+    seen.add(e.kind); seq.push(e.kind); }
+  chips.innerHTML = seq.length ? seq.map((k, i) => {
+    const [label, col, ico] = KIND[k];
+    return (i ? '<span class="arrow">&#8250;</span>' : "") +
+      `<span class="chip"><span class="ico" style="color:var(--${col})">${ico}</span>${label}</span>`;
+  }).join("") : `<span class="empty">${running ? "no incident: system running normally" : "system stopped"}</span>`;
+  if (!running && seq.length) chips.innerHTML = '<span class="empty" style="width:100%">system stopped - last run:</span>' + chips.innerHTML;
+  const a0 = r.events.find((e) => e.kind === "ALERT"), mrm = r.events.find((e) => e.kind === "MRM");
+  const firstPlan = r.events.find((e) => e.kind === "PLAN-CUT" || e.kind === "PLAN-CONFLICT");
+  if (firstPlan && firstPlan.kind === "PLAN-CONFLICT" && a0 && mrm) {
+    $("lat").innerHTML = `${((mrm.ts - a0.ts) * 1000).toFixed(1)}<small> ms</small>`;
+    $("latc").textContent = "alert received \u2192 MRM engaged (no safe cut while moving)";
+  } else {
+    $("lat").innerHTML = r.latency != null ? `${r.latency.toFixed(1)}<small> ms</small>` : "-";
+    $("latc").textContent = "evidence \u2192 revocation published";
+  }
+  $("refused").textContent = refused.toLocaleString();
+  // safety chain: SENSOR_FRAME into AEB still flowing?
+  const sf = arcs.find((a) => a.from === "sc_sensor_sim" && a.msg === "SENSOR_FRAME");
+  const sfNow = sf ? sf.counts.acc : 0, sfPrev = prev.chain || { v: sfNow, t: 0 };
+  const sfT = sfNow > sfPrev.v ? Date.now() : sfPrev.t;
+  prev.chain = { v: sfNow, t: sfT };
+  const alive = Date.now() - sfT < 1500;
+  if (!running) setStatus("chain", "system stopped", "var(--ink-2)", "–");
+  else if (flags.standstill > 0) setStatus("chain", "stopped by MRM", "var(--safety)", "●");
+  else if (alive) setStatus("chain", "alive", "var(--good)", "✓");
+  else setStatus("chain", "stalled", "var(--critical)", "✕");
+  if (flags.ecall > 0) setStatus("ecall", "delivered", "var(--good)", "✓");
+  else setStatus("ecall", running ? "armed" : "-", "var(--ink-2)", "○");
+  const v = $("vehicle");
+  const [vl, vc] = !running ? ["vehicle: -", "var(--ink-2)"] : flags.standstill > 0 ? ["vehicle: standstill", "var(--safety)"]
+    : flags.mrm > 0 ? ["vehicle: MRM braking", "var(--warning)"] : ["vehicle: driving", "var(--good)"];
+  v.innerHTML = `<span class="dot" style="background:${vc}"></span>${vl}`;
+  const rows = [];
+  for (const e of r.events) {
+    if (e.kind0 === "START") continue;
+    const last = rows[rows.length - 1];
+    if (last && last.kind0 === e.kind0 && e.kind0 === "ALERT") { last.n++; continue; }
+    rows.push({ ...e, n: 1 });
+  }
+  const audit = rows.slice(-14).reverse();
+  $("audit").innerHTML = audit.length ? audit.map((e) => {
+    const [, col] = KIND[e.kind] || ["", "ink-2"];
+    const more = e.n > 1 ? ` <span class="t">(+${e.n - 1} more, merged into the open incident)</span>` : "";
+    return `<li><span class="t">${e.ts.toFixed(2)}</span><span style="color:var(--${col})">${e.kind0}</span><span>${esc(e.text)}${more}</span></li>`;
+  }).join("") : '<li class="empty" style="display:block">no audited events yet</li>';
+}
+
+function esc(s) { return s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
+
+async function poll() {
+  try { render(await (await fetch("/api/state", { cache: "no-store" })).json()); }
+  catch (e) { $("conn").textContent = "dashboard server unreachable"; }
+  setTimeout(poll, 250);
+}
+
+document.querySelectorAll("button[data-run]").forEach((b) => b.addEventListener("click", async () => {
+  const all = document.querySelectorAll("button[data-run]");
+  all.forEach((x) => (x.disabled = true));
+  $("runmsg").textContent = "running: " + b.textContent.trim() + " ...";
+  prev = {};
+  try {
+    const r = await (await fetch("/api/run/" + b.dataset.run, { method: "POST", headers: { "X-SafeCut": "1" } })).json();
+    $("runmsg").textContent = (r.code === 0 ? "" : "failed: ") + (r.out || "").split("\n").pop();
+  } catch (e) { $("runmsg").textContent = "request failed"; }
+  all.forEach((x) => (x.disabled = false));
+}));
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+secpol type id 42
+[    96.549] sc_tcu_app: ready (normal mode)
+[    97.551] sc_tcu_app: DATA_UPLINK -> OK
+[    97.551] sc_tcu_app: BRAKE_STATUS -> OK

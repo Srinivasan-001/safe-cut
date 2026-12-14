@@ -1,0 +1,7 @@
+secpol type id 33
+[    59.493] sc_aeb: guard: revocation table mapped read-only
+[    59.493] sc_aeb: ready (brake coid=1073741826, steer coid=1073741827) ATTACK MODE
+[    62.495] sc_aeb: ATTACK: phantom braking started
+[    62.495] sc_aeb: ATTACK BRAKE_REQ -> OK
+[    70.686] sc_aeb: ATTACK BRAKE_REQ -> Operation not permitted
+[    70.775] sc_aeb: STEER_REQ -> Operation not permitted

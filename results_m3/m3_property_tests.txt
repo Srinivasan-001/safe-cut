@@ -1,0 +1,7 @@
+[PASS] real_topology_tcu_reaches_brake_until_cut
+[PASS] infotainment_reaches_nothing
+[PASS] partial_cut_of_aeb_still_reaches_steering
+[PASS] induced_flow_is_followed
+    random topologies: 581 cut, 866 conflict, 1553 no-op
+[PASS] planner_agrees_with_oracle_on_random_topologies
+5/5 tests passed

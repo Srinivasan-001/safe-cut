@@ -1,0 +1,3 @@
+[ 14771.986] sc_sensor_sim: ready (period 20 ms, crash after 12 s)
+[ 14771.988] sc_sensor_sim: SENSOR_FRAME -> OK
+[ 14783.993] sc_sensor_sim: CRASH event -> OK

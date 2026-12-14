@@ -1,0 +1,16 @@
+[PASS] remove_plan_drops_only_that_plans_entries
+[PASS] entry_is_sixteen_bytes
+[PASS] reset_recovers_table_left_mid_write
+[PASS] reset_initialises_a_fresh_object
+[PASS] explicit_only_match_ignores_message_wildcards
+[PASS] empty_table_allows_everything
+[PASS] exact_entry_denies_only_that_edge_and_type
+[PASS] msg_wildcard_denies_whole_edge
+[PASS] type_id_entry_matches_any_pid_of_that_type
+[PASS] rejects_entry_that_would_cut_every_client
+[PASS] rejects_wildcard_destination
+[PASS] duplicate_add_is_idempotent
+[PASS] full_table_rejects_new_entries
+[PASS] clear_restores_allow_and_versions_increase
+[PASS] uninitialised_table_reports_invalid
+15/15 tests passed

@@ -1,0 +1,5 @@
+[ 14771.990] sc_tcu_app: ready (ATTACK mode)
+[ 14771.990] sc_tcu_app: DATA_UPLINK -> OK
+[ 14771.991] sc_tcu_app: BRAKE_STATUS -> OK
+[ 14771.991] sc_tcu_app: IMMOBILIZE (attack) -> Resource busy
+[ 14772.492] sc_tcu_app: IMMOBILIZE (attack) -> Operation not permitted

@@ -1,0 +1,16 @@
+sc_aeb (pid 2940965) table_version=2 guard_calls=376
+  sc_sensor_sim          SENSOR_FRAME   accepted=376 denied=0 undeclared=0
+sc_brake_rm (pid 2928674) table_version=2 guard_calls=143
+  sc_tcu_app             BRAKE_STATUS   accepted=17 denied=0 undeclared=0
+  sc_tcu_app             IMMOBILIZE     accepted=1 denied=16 undeclared=0
+  pid2973738(sc_tcu_app) (refused)      accepted=0 denied=0 undeclared=25
+  sc_aeb                 BRAKE_REQ      accepted=84 denied=0 undeclared=0
+sc_steer_rm (pid 2928675) table_version=2 guard_calls=46
+  sc_infotainment        STEER_STATUS   accepted=9 denied=0 undeclared=0
+  sc_aeb                 STEER_REQ      accepted=37 denied=0 undeclared=0
+sc_modem_rm (pid 2928676) table_version=2 guard_calls=26
+  sc_tcu_app             DATA_UPLINK    accepted=17 denied=0 undeclared=0
+  sc_infotainment        DATA_UPLINK    accepted=9 denied=0 undeclared=0
+sc_ecall (pid 2940966) table_version=0 guard_calls=0
+sc_resp_mgr (pid 2924577) table_version=0 guard_calls=6
+  sc_ids                 ALERT          accepted=6 denied=0 undeclared=0

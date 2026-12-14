@@ -1,0 +1,48 @@
+{
+  "collected_ns": 4640753517482,
+  "nodes": [
+    {"name": "sc_sensor_sim", "pid": 8089633},
+    {"name": "sc_aeb", "pid": 8069151},
+    {"name": "sc_brake_rm", "pid": 8052763},
+    {"name": "sc_steer_rm", "pid": 8052764},
+    {"name": "sc_modem_rm", "pid": 8052766},
+    {"name": "sc_ecall", "pid": 8073245},
+    {"name": "sc_tcu_app", "pid": 8089635},
+    {"name": "sc_infotainment", "pid": 8093730},
+    {"name": "sc_ids", "pid": 8089632},
+    {"name": "sc_resp_mgr", "pid": 8040474}
+  ],
+  "edges": [
+    {"from": "sc_sensor_sim", "to": "sc_aeb", "types": ["SENSOR_FRAME"]},
+    {"from": "sc_sensor_sim", "to": "sc_ecall"},
+    {"from": "sc_aeb", "to": "sc_brake_rm", "types": ["BRAKE_REQ"]},
+    {"from": "sc_aeb", "to": "sc_steer_rm", "types": ["STEER_REQ"]},
+    {"from": "sc_ecall", "to": "sc_modem_rm"},
+    {"from": "sc_tcu_app", "to": "sc_modem_rm", "types": ["DATA_UPLINK"]},
+    {"from": "sc_tcu_app", "to": "sc_brake_rm", "types": ["BRAKE_STATUS", "IMMOBILIZE"]},
+    {"from": "sc_infotainment", "to": "sc_steer_rm", "types": ["STEER_STATUS"]},
+    {"from": "sc_infotainment", "to": "sc_modem_rm", "types": ["DATA_UPLINK"]}
+  ],
+  "external_edges": [
+    {"from": "sc_sensor_sim", "to": "pid1"},
+    {"from": "sc_sensor_sim", "to": "pid90123"},
+    {"from": "sc_aeb", "to": "pid1"},
+    {"from": "sc_aeb", "to": "pid90123"},
+    {"from": "sc_brake_rm", "to": "pid1"},
+    {"from": "sc_brake_rm", "to": "pid90123"},
+    {"from": "sc_steer_rm", "to": "pid1"},
+    {"from": "sc_steer_rm", "to": "pid90123"},
+    {"from": "sc_modem_rm", "to": "pid1"},
+    {"from": "sc_modem_rm", "to": "pid90123"},
+    {"from": "sc_ecall", "to": "pid1"},
+    {"from": "sc_ecall", "to": "pid90123"},
+    {"from": "sc_tcu_app", "to": "pid1"},
+    {"from": "sc_tcu_app", "to": "pid90123"},
+    {"from": "sc_infotainment", "to": "pid1"},
+    {"from": "sc_infotainment", "to": "pid90123"},
+    {"from": "sc_ids", "to": "pid1"},
+    {"from": "sc_ids", "to": "pid90123"},
+    {"from": "sc_resp_mgr", "to": "pid1"},
+    {"from": "sc_resp_mgr", "to": "pid90123"}
+  ]
+}

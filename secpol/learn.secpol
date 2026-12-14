@@ -1,0 +1,64 @@
+# Initial policy for the LEARNING image (--secpol=open).
+# Base: rule secpolgenerate reported missing on the first boot (sshd reads
+# authorized_keys as non-root uid 47): "failed to use ability iofunc/read as non-root".
+type sshd_t;
+ability iofunc/read;
+allow sshd_t self:ability { nonroot iofunc/read };
+
+# The operator login type is normally declared by the base policy.
+type user_qnxuser_t;
+
+# SAFE-CUT security policy rules, generated from config/topology.json
+# by host/gen_secpol.py. Do not edit: change the topology instead.
+
+type sc_launchd_t;
+type sc_aeb_t;
+type sc_brake_rm_t;
+type sc_ecall_t;
+type sc_ids_t;
+type sc_infotainment_t;
+type sc_modem_rm_t;
+type sc_resp_mgr_t;
+type sc_sensor_sim_t;
+type sc_steer_rm_t;
+type sc_tcu_app_t;
+
+# sc_launchd starts each program in its node's type
+derive_type sc_launchd_t sc_aeb sc_aeb_t;
+derive_type sc_launchd_t sc_attack sc_tcu_app_t;
+derive_type sc_launchd_t sc_brake_rm sc_brake_rm_t;
+derive_type sc_launchd_t sc_ecall sc_ecall_t;
+derive_type sc_launchd_t sc_ids sc_ids_t;
+derive_type sc_launchd_t sc_infotainment sc_infotainment_t;
+derive_type sc_launchd_t sc_modem_rm sc_modem_rm_t;
+derive_type sc_launchd_t sc_resp_mgr sc_resp_mgr_t;
+derive_type sc_launchd_t sc_sensor_sim sc_sensor_sim_t;
+derive_type sc_launchd_t sc_steer_rm sc_steer_rm_t;
+derive_type sc_launchd_t sc_tcu_app sc_tcu_app_t;
+
+# Servers may register their channel name
+allow_attach sc_aeb_t /dev/name/local/safecut_aeb;
+allow_attach sc_brake_rm_t /dev/name/local/safecut_brake_rm;
+allow_attach sc_ecall_t /dev/name/local/safecut_ecall;
+allow_attach sc_launchd_t /dev/name/local/safecut_launchd;
+allow_attach sc_modem_rm_t /dev/name/local/safecut_modem_rm;
+allow_attach sc_resp_mgr_t /dev/name/local/safecut_resp_mgr;
+allow_attach sc_steer_rm_t /dev/name/local/safecut_steer_rm;
+
+# Channel connections: declared arcs and control arcs only
+allow sc_aeb_t sc_brake_rm_t:channel connect;
+allow sc_aeb_t sc_steer_rm_t:channel connect;
+allow sc_ecall_t sc_modem_rm_t:channel connect;
+allow sc_ids_t sc_resp_mgr_t:channel connect;
+allow sc_infotainment_t sc_modem_rm_t:channel connect;
+allow sc_infotainment_t sc_steer_rm_t:channel connect;
+allow sc_resp_mgr_t sc_brake_rm_t:channel connect;
+allow sc_resp_mgr_t sc_launchd_t:channel connect;
+allow sc_resp_mgr_t sc_steer_rm_t:channel connect;
+allow sc_sensor_sim_t sc_aeb_t:channel connect;
+allow sc_sensor_sim_t sc_ecall_t:channel connect;
+allow sc_tcu_app_t sc_brake_rm_t:channel connect;
+allow sc_tcu_app_t sc_modem_rm_t:channel connect;
+allow user_qnxuser_t sc_launchd_t:channel connect;
+allow user_qnxuser_t sc_resp_mgr_t:channel connect;
+allow user_qnxuser_t user_qnxuser_t:channel connect;

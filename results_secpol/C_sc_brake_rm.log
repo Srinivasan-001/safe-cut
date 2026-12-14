@@ -1,0 +1,5 @@
+secpol type id 34
+[    58.484] sc_brake_rm: guard: revocation table mapped read-only
+[    58.484] sc_brake_rm: ready
+[    62.495] sc_brake_rm: BRAKE_REQ decel=9.00 m/s^2 from pid 2019359
+[    62.614] sc_brake_rm: MRM ENGAGED: controlled stop at 2.00 m/s^2, AEB commands ignored

@@ -1,0 +1,8 @@
+secpol type id 42
+[    46.140] sc_tcu_app: ready (ATTACK mode)
+[    46.140] sc_tcu_app: DATA_UPLINK -> OK
+[    46.141] sc_tcu_app: BRAKE_STATUS -> OK
+[    46.141] sc_tcu_app: IMMOBILIZE (attack) -> Resource busy
+[    46.643] sc_tcu_app: IMMOBILIZE (attack) -> Operation not permitted
+[    46.644] sc_tcu_app: ESCAPE: spawned helper pid 1679387
+[    46.644] sc_tcu_app: helper pid 1679387 IMMOBILIZE -> Operation not permitted

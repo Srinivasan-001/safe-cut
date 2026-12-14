@@ -1,0 +1,20 @@
+secpol type id 39
+[   118.144] sc_resp_mgr: audit chain resumed after 47 records
+[   118.149] sc_resp_mgr: START     response manager up, table v1  [audit #48 head 367e60f7cc0503ec]
+[   118.149] sc_resp_mgr: guard: revocation table mapped read-only
+[   118.149] sc_resp_mgr: ready (revocation table /safecut_revtab v1, audit.log)
+[   121.202] sc_resp_mgr: ALERT     R1 suspect=sc_tcu_app pid=3362851 IMMOBILIZE@sc_brake_rm count=1  [audit #49 head 41340a44cd4912fb]
+[   121.205] sc_resp_mgr: PLAN      plan 1 CUT sc_tcu_app->sc_brake_rm IMMOBILIZE cost=191 (46 vertices, vehicle moving)  [audit #50 head 4db93f9b233dd513]
+[   121.205] sc_resp_mgr: CONTAIN plan=1 latency_ms=28.77 (detect 20.60 + plan/enforce 8.18)
+[   121.207] sc_resp_mgr: ENFORCE   plan 1: 1 entries, table v2  [audit #51 head fdf7649f3111a13a]
+[   122.733] sc_resp_mgr: VERIFIED  plan 1: attack refused, all safety chains alive  [audit #52 head c959db7c7366d879]
+[   122.737] sc_resp_mgr: ALERT     R2 suspect=none pid=3387429 ?@sc_brake_rm count=1  [audit #53 head 375234ba07636e26]
+[   122.739] sc_resp_mgr: NOOP      unattributed sender pid 3387429 (already refused by the allowlist)  [audit #54 head ecb80193df093b9e]
+[   122.741] sc_resp_mgr: ALERT     R2 suspect=none pid=3387429 ?@sc_brake_rm count=1  [audit #55 head 0e26d9a2cd8944e8]
+[   122.742] sc_resp_mgr: NOOP      unattributed sender pid 3387429 (already refused by the allowlist)  [audit #56 head 3c5b44ec14799e36]
+[   123.716] sc_resp_mgr: ALERT     R2 suspect=none pid=3387429 ?@sc_brake_rm count=1  [audit #57 head f39f03580ccc831d]
+[   123.720] sc_resp_mgr: NOOP      unattributed sender pid 3387429 (already refused by the allowlist)  [audit #58 head 91ede23317c24654]
+[   124.725] sc_resp_mgr: ALERT     R2 suspect=none pid=3387429 ?@sc_brake_rm count=1  [audit #59 head 90782a251d601751]
+[   124.729] sc_resp_mgr: NOOP      unattributed sender pid 3387429 (already refused by the allowlist)  [audit #60 head ccf120626dc95447]
+[   125.737] sc_resp_mgr: ALERT     R2 suspect=none pid=3387429 ?@sc_brake_rm count=1  [audit #61 head edaabcc8c1341c60]
+[   125.741] sc_resp_mgr: NOOP      unattributed sender pid 3387429 (already refused by the allowlist)  [audit #62 head 5c04cbc6640f82fa]

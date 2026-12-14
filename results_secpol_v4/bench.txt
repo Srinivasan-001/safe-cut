@@ -1,0 +1,6 @@
+sc_bench: MsgSend round trip, 20000 messages per run (platform timing is indicative)
+[   204.511] sc_bench: guard: revocation table mapped read-only
+[   204.662] sc_bench: guard: revocation table mapped read-only
+  guard decision only : mean 44 ns over 21000 calls
+  guard disabled      : median 2187 ns, p99 24624 ns, max 555381 ns (n=20000)
+  guard enabled       : median 2122 ns, p99 24878 ns, max 525803 ns (n=20000)

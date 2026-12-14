@@ -1,0 +1,47 @@
+{
+  "comment": "Declared SAFE-CUT topology. edges: client -> server with the message types the client may send (the guard allowlist; anything else is denied). control_edges: SAFE-CUT's own control plane, allowed but optional at runtime and never cut. host/gen_topology.py turns this file into lib/sc_topo_gen.c; host/graph_diff.py checks it against the kernel-derived graph.",
+  "nodes": [
+    "sc_sensor_sim", "sc_aeb", "sc_brake_rm", "sc_steer_rm", "sc_modem_rm",
+    "sc_ecall", "sc_tcu_app", "sc_infotainment", "sc_ids", "sc_resp_mgr"
+  ],
+  "edges": [
+    {"from": "sc_sensor_sim",   "to": "sc_aeb",      "types": ["SENSOR_FRAME"]},
+    {"from": "sc_sensor_sim",   "to": "sc_ecall",    "types": ["CRASH"]},
+    {"from": "sc_aeb",          "to": "sc_brake_rm", "types": ["BRAKE_REQ"]},
+    {"from": "sc_aeb",          "to": "sc_steer_rm", "types": ["STEER_REQ"]},
+    {"from": "sc_ecall",        "to": "sc_modem_rm", "types": ["GNSS_GET", "ECALL_TRIGGER"]},
+    {"from": "sc_tcu_app",      "to": "sc_modem_rm", "types": ["DATA_UPLINK"]},
+    {"from": "sc_tcu_app",      "to": "sc_brake_rm", "types": ["BRAKE_STATUS", "IMMOBILIZE"]},
+    {"from": "sc_infotainment", "to": "sc_steer_rm", "types": ["STEER_STATUS"]},
+    {"from": "sc_infotainment", "to": "sc_modem_rm", "types": ["DATA_UPLINK"]}
+  ],
+  "control_edges": [
+    {"from": "sc_ids",         "to": "sc_resp_mgr", "types": ["ALERT"]},
+    {"from": "sc_operator",    "to": "sc_resp_mgr", "types": ["REVOKE_ADD", "REVOKE_CLEAR", "RM_STATUS"]},
+    {"from": "sc_resp_mgr",    "to": "sc_brake_rm", "types": ["MRM_ENGAGE"]},
+    {"from": "sc_resp_mgr",    "to": "sc_steer_rm", "types": ["MRM_ENGAGE"]},
+    {"from": "sc_bench",       "to": "sc_bench",    "types": ["BENCH_ECHO"]}
+  ],
+  "safety_chains": [
+    {"name": "AEB braking", "moving_only": true,
+     "arcs": [["sc_sensor_sim", "sc_aeb", "SENSOR_FRAME"], ["sc_aeb", "sc_brake_rm", "BRAKE_REQ"]]},
+    {"name": "Lane keeping", "moving_only": true,
+     "arcs": [["sc_sensor_sim", "sc_aeb", "SENSOR_FRAME"], ["sc_aeb", "sc_steer_rm", "STEER_REQ"]]},
+    {"name": "eCall (UN R144)", "moving_only": false,
+     "arcs": [["sc_sensor_sim", "sc_ecall", "CRASH"], ["sc_ecall", "sc_modem_rm", "GNSS_GET"],
+              ["sc_ecall", "sc_modem_rm", "ECALL_TRIGGER"]]}
+  ],
+  "induces": [
+    {"node": "sc_aeb",   "in": "SENSOR_FRAME", "out": [["sc_brake_rm", "BRAKE_REQ"], ["sc_steer_rm", "STEER_REQ"]]},
+    {"node": "sc_ecall", "in": "CRASH",        "out": [["sc_modem_rm", "GNSS_GET"], ["sc_modem_rm", "ECALL_TRIGGER"]]}
+  ],
+  "periodic": ["SENSOR_FRAME", "STEER_REQ"],
+  "critical_ports": [
+    ["sc_brake_rm", "BRAKE_REQ"], ["sc_brake_rm", "IMMOBILIZE"],
+    ["sc_steer_rm", "STEER_REQ"], ["sc_modem_rm", "ECALL_TRIGGER"]
+  ],
+  "weights": {
+    "IMMOBILIZE": 10, "DATA_UPLINK": 5, "BRAKE_STATUS": 2, "STEER_STATUS": 2,
+    "default": 5
+  }
+}

@@ -1,0 +1,11 @@
+[PASS] sha256_nist_vectors
+[PASS] valid_chain_verifies
+[PASS] flipped_byte_is_detected_at_its_record
+[PASS] deleted_record_is_detected
+[PASS] reordered_records_are_detected
+[PASS] truncation_is_only_caught_against_the_anchored_head
+[PASS] separators_in_fields_are_neutralised
+[PASS] reopening_continues_the_chain
+[PASS] reopening_a_broken_log_keeps_it_aside
+[PASS] record_format_is_deterministic
+10/10 tests passed

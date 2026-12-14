@@ -1,0 +1,3 @@
+secpol type id 33
+[    81.516] sc_aeb: guard: revocation table mapped read-only
+[    81.517] sc_aeb: ready (brake coid=1073741826, steer coid=1073741827)

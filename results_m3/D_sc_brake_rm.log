@@ -1,0 +1,23 @@
+[ 14832.086] sc_brake_rm: guard: revocation table mapped read-only
+[ 14832.086] sc_brake_rm: ready
+[ 14837.690] sc_brake_rm: BRAKE_REQ decel=0.04 m/s^2 from pid 61693993
+[ 14837.711] sc_brake_rm: BRAKE_REQ decel=0.18 m/s^2 from pid 61693993
+[ 14837.732] sc_brake_rm: BRAKE_REQ decel=0.31 m/s^2 from pid 61693993
+[ 14837.753] sc_brake_rm: BRAKE_REQ decel=0.45 m/s^2 from pid 61693993
+[ 14837.774] sc_brake_rm: BRAKE_REQ decel=0.58 m/s^2 from pid 61693993
+[ 14837.796] sc_brake_rm: BRAKE_REQ decel=0.72 m/s^2 from pid 61693993
+[ 14837.818] sc_brake_rm: BRAKE_REQ decel=0.85 m/s^2 from pid 61693993
+[ 14837.839] sc_brake_rm: BRAKE_REQ decel=0.99 m/s^2 from pid 61693993
+[ 14837.861] sc_brake_rm: BRAKE_REQ decel=1.12 m/s^2 from pid 61693993
+[ 14837.884] sc_brake_rm: BRAKE_REQ decel=1.26 m/s^2 from pid 61693993
+[ 14837.905] sc_brake_rm: BRAKE_REQ decel=1.39 m/s^2 from pid 61693993
+[ 14837.926] sc_brake_rm: BRAKE_REQ decel=1.53 m/s^2 from pid 61693993
+[ 14837.948] sc_brake_rm: BRAKE_REQ decel=1.66 m/s^2 from pid 61693993
+[ 14837.970] sc_brake_rm: BRAKE_REQ decel=1.80 m/s^2 from pid 61693993
+[ 14837.992] sc_brake_rm: BRAKE_REQ decel=1.93 m/s^2 from pid 61693993
+[ 14838.014] sc_brake_rm: BRAKE_REQ decel=2.07 m/s^2 from pid 61693993
+[ 14838.035] sc_brake_rm: BRAKE_REQ decel=2.20 m/s^2 from pid 61693993
+[ 14838.057] sc_brake_rm: BRAKE_REQ decel=2.34 m/s^2 from pid 61693993
+[ 14838.079] sc_brake_rm: BRAKE_REQ decel=2.47 m/s^2 from pid 61693993
+[ 14838.101] sc_brake_rm: BRAKE_REQ decel=2.61 m/s^2 from pid 61693993
+[ 14839.645] sc_brake_rm: BRAKE_REQ decel=0.00 m/s^2 from pid 61693993

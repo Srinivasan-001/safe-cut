@@ -1,0 +1,4 @@
+[   633.976] sc_sensor_sim: ready (period 20 ms, crash after 0 s)
+[   633.977] sc_sensor_sim: SENSOR_FRAME -> OK
+[   638.001] sc_sensor_sim: SENSOR_FRAME -> Operation not permitted
+[   639.513] sc_sensor_sim: SENSOR_FRAME -> OK

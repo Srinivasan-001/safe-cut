@@ -1,0 +1,21 @@
+sc_aeb (pid 6529061) table_version=3 guard_calls=1184
+  sc_sensor_sim          SENSOR_FRAME   accepted=1184 denied=0 undeclared=0
+sc_brake_rm (pid 6516770) table_version=3 guard_calls=7548
+  sc_tcu_app             BRAKE_STATUS   accepted=50 denied=0 undeclared=0
+  sc_aeb                 BRAKE_REQ      accepted=2695 denied=4802 undeclared=0
+  sc_resp_mgr            MRM_ENGAGE     accepted=1 denied=0 undeclared=0
+sc_steer_rm (pid 6516771) table_version=3 guard_calls=145
+  sc_infotainment        STEER_STATUS   accepted=26 denied=0 undeclared=0
+  sc_aeb                 STEER_REQ      accepted=47 denied=71 undeclared=0
+  sc_resp_mgr            MRM_ENGAGE     accepted=1 denied=0 undeclared=0
+sc_modem_rm (pid 6516772) table_version=3 guard_calls=78
+  sc_tcu_app             DATA_UPLINK    accepted=50 denied=0 undeclared=0
+  sc_infotainment        DATA_UPLINK    accepted=26 denied=0 undeclared=0
+  sc_ecall               GNSS_GET       accepted=1 denied=0 undeclared=0
+  sc_ecall               ECALL_TRIGGER  accepted=1 denied=0 undeclared=0
+sc_ecall (pid 6529062) table_version=0 guard_calls=1
+  sc_sensor_sim          CRASH          accepted=1 denied=0 undeclared=0
+sc_resp_mgr (pid 6512673) table_version=0 guard_calls=8
+  sc_ids                 ALERT          accepted=8 denied=0 undeclared=0
+sc_bench (pid 4456481) table_version=0 guard_calls=21000
+  sc_bench               BENCH_ECHO     accepted=21000 denied=0 undeclared=0

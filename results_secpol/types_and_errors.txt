@@ -1,0 +1,2 @@
+  393239 data/var/safecut/sc_launchd                                                      sc_launchd_t     
+cat: /dev/secpolgenerate/errors: No such file or directory

@@ -1,0 +1,20 @@
+secpol type id 39
+[   104.560] sc_resp_mgr: audit chain resumed after 34 records
+[   104.564] sc_resp_mgr: START     response manager up, table v1, TEST: every kill fails (-K)  [audit #35 head ae423dd178c2d444]
+[   104.564] sc_resp_mgr: guard: revocation table mapped read-only
+[   104.564] sc_resp_mgr: ready (revocation table /safecut_revtab v1, audit.log)
+[   107.600] sc_resp_mgr: ALERT     R1 suspect=sc_tcu_app pid=3076131 IMMOBILIZE@sc_brake_rm count=1  [audit #36 head c8d76367e09aeed1]
+[   107.601] sc_resp_mgr: PLAN      plan 1 CUT sc_tcu_app->sc_brake_rm IMMOBILIZE cost=191 (46 vertices, vehicle moving)  [audit #37 head 095e1f0c1c249f6b]
+[   107.601] sc_resp_mgr: CONTAIN plan=1 latency_ms=23.74 (detect 20.87 + plan/enforce 2.87)
+[   107.603] sc_resp_mgr: ENFORCE   plan 1: 1 entries, table v2  [audit #38 head 4fc61457ef751990]
+[   109.116] sc_resp_mgr: VERIFIED  plan 1: attack refused, all safety chains alive  [audit #39 head 1aff4d39f0eaca29]
+[   109.117] sc_resp_mgr: ALERT     R2 suspect=sc_tcu_app pid=3100709 ?@sc_brake_rm count=1  [audit #40 head 6d3549f9c89a859b]
+[   109.119] sc_resp_mgr: ESCALATE-FAILED L2 kill sc_tcu_app pid 3100709 (unregistered helper attributed by session): Operation not permitted [injected, -K] (attempt 1 of 3)  [audit #41 head 8ae0964e9e2dcc1e]
+[   109.120] sc_resp_mgr: ALERT     R2 suspect=sc_tcu_app pid=3100709 ?@sc_brake_rm count=1  [audit #42 head 5fec7c1944746b55]
+[   109.121] sc_resp_mgr: ESCALATE-FAILED L2 kill sc_tcu_app pid 3100709 (unregistered helper attributed by session): Operation not permitted [injected, -K] (attempt 2 of 3)  [audit #43 head d0c3ebdcfcc8ef22]
+[   110.113] sc_resp_mgr: ALERT     R2 suspect=sc_tcu_app pid=3100709 ?@sc_brake_rm count=1  [audit #44 head 65f16ce38b7a877a]
+[   110.116] sc_resp_mgr: ESCALATE-FAILED L2 kill sc_tcu_app pid 3100709 (unregistered helper attributed by session): Operation not permitted [injected, -K] (attempt 3 of 3)  [audit #45 head ca479cf143605d4e]
+[   111.325] sc_resp_mgr: ALERT     R2 suspect=sc_tcu_app pid=3100709 ?@sc_brake_rm count=1  [audit #46 head b910612752bd88d8]
+[   111.325] sc_resp_mgr: helper pid 3100709 of sc_tcu_app: kill failed 3 times; not retried
+[   112.513] sc_resp_mgr: ALERT     R2 suspect=sc_tcu_app pid=3100709 ?@sc_brake_rm count=1  [audit #47 head 6e2bfd2040fba94e]
+[   112.513] sc_resp_mgr: helper pid 3100709 of sc_tcu_app: kill failed 3 times; not retried

@@ -1,0 +1,3 @@
+[ 14802.743] sc_modem_rm: guard: revocation table mapped read-only
+[ 14802.743] sc_modem_rm: ready
+[ 14826.762] sc_modem_rm: eCall MSD transmitted (#1) lat=43464500 lon=-80520400 from pid 61329450

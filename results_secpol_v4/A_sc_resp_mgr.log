@@ -1,0 +1,10 @@
+secpol type id 39
+[    17.939] sc_resp_mgr: START     response manager up, table v1  [audit #1 head fe24f4332b9251d8]
+[    17.939] sc_resp_mgr: guard: revocation table mapped read-only
+[    17.940] sc_resp_mgr: ready (revocation table /safecut_revtab v1, audit.log)
+[    20.976] sc_resp_mgr: ALERT     R1 suspect=sc_tcu_app pid=1142819 IMMOBILIZE@sc_brake_rm count=1  [audit #2 head 5dee308769482e9f]
+[    20.977] sc_resp_mgr: PLAN      plan 1 CUT sc_tcu_app->sc_brake_rm IMMOBILIZE cost=191 (46 vertices, vehicle moving)  [audit #3 head e94c0481fad89b59]
+[    20.977] sc_resp_mgr: CONTAIN plan=1 latency_ms=24.28 (detect 20.69 + plan/enforce 3.59)
+[    20.978] sc_resp_mgr: ENFORCE   plan 1: 1 entries, table v2  [audit #4 head 830fe2f99bbdfac1]
+[    22.493] sc_resp_mgr: VERIFIED  plan 1: attack refused, all safety chains alive  [audit #5 head 6561fa2afe31a037]
+[    26.999] sc_resp_mgr: REJECTED  operator pid 1273882: sc_aeb->sc_brake_rm BRAKE_REQ: safety arc  [audit #6 head 40a7f62e920630a0]

@@ -1,0 +1,47 @@
+== 0. Unit tests on target
+PASS: test_revtab (15/15 tests passed)
+PASS: test_topo (5/5 tests passed)
+PASS: test_plan (11/11 tests passed)
+PASS: test_audit (10/10 tests passed)
+PASS: test_guard (7/7 tests passed)
+== A. Compromised telematics: IMMOBILIZE while driving
+PASS: planner cut exactly tcu->brake IMMOBILIZE
+PASS: actuator plausibility: IMMOBILIZE not applied while moving
+PASS: plan verified on live telemetry
+     detect-to-contain latency: 28.24 ms
+PASS: operator revocation of safety arc aeb->brake BRAKE_REQ refused
+PASS: IMMOBILIZE frozen at 1 accepted, 18 refused
+PASS: AEB chain alive (SENSOR_FRAME 286->430, STEER_REQ 28->43)
+PASS: TCU keeps BRAKE_STATUS and DATA_UPLINK (graceful degradation)
+PASS: eCall delivered during the incident
+PASS: audit chain intact (audit chain intact: 6 records, head 2286)
+PASS: tampered audit copy rejected (audit chain BROKEN at line 2)
+== B. Evasion: compromised telematics forks a helper after being cut
+PASS: helper process spawned
+PASS: helper refused by allowlist 6 times (unregistered pid)
+PASS: helper attributed to sc_tcu_app by session id
+PASS: helper killed (escalation L2)
+PASS: safety chain alive after escalation
+== C. Compromised AEB (safety node): phantom braking -> CONFLICT -> MRM
+PASS: planner reports safety-security CONFLICT
+PASS: minimal-risk maneuver engaged at brake and steering
+PASS: vehicle reached standstill under MRM
+PASS: no cut of a safety arc while the vehicle moved
+PASS: AEB isolated by revocation after the controlled stop
+PASS: phantom BRAKE_REQ from isolated AEB refused
+PASS: eCall still delivered after isolation
+== D. Verifier rollback (fault injection: operator cuts sensor->aeb SENSOR_FRAME)
+PASS: verifier rolled back the safety-breaking cut
+PASS: SENSOR_FRAME flowing again after rollback
+== E. Shared modem stalls non-safety requests; eCall must still be served
+PASS: eCall delivered while DATA_UPLINK stalls (receive-thread pool)
+== F. Detect-to-contain latency, 5 runs (VMware guest: indicative)
+     latencies (ms): 25.63 24.88 24.57 25.00 26.06
+PASS: contain latency median 25.00 ms, max 26.06 ms (<= 250 ms)
+== G. Guard overhead with allowlist + worker pool
+  guard decision only : mean 42 ns over 21000 calls
+  guard disabled      : median 2250 ns, p99 25695 ns, max 256527 ns (n=20000)
+  guard enabled       : median 2109 ns, p99 32878 ns, max 334401 ns (n=20000)
+PASS: guard decision mean 42 ns (<= 150 ns)
+== M2 result: 32 passed, 0 failed
+== M1 result: 11 passed, 0 failed

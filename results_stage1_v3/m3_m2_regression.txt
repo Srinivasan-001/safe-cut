@@ -1,0 +1,65 @@
+== 0. Unit tests on target
+PASS: test_revtab (15/15 tests passed)
+PASS: test_topo (5/5 tests passed)
+PASS: test_plan (11/11 tests passed)
+PASS: test_audit (10/10 tests passed)
+PASS: test_guard (8/8 tests passed)
+== A. Compromised telematics: IMMOBILIZE while driving
+PASS: planner cut exactly tcu->brake IMMOBILIZE
+PASS: actuator plausibility: IMMOBILIZE not applied while moving
+PASS: plan verified on live telemetry
+     detect-to-contain latency: 25.50 ms
+PASS: operator revocation of safety arc aeb->brake BRAKE_REQ refused
+PASS: IMMOBILIZE frozen at 1 accepted, 18 refused
+PASS: AEB chain alive (SENSOR_FRAME 282->423, STEER_REQ 28->42)
+PASS: TCU keeps BRAKE_STATUS and DATA_UPLINK (graceful degradation)
+PASS: eCall delivered during the incident
+PASS: audit chain intact (audit chain intact: 6 records, head ddbb)
+PASS: tampered audit copy rejected (audit chain BROKEN at line 2)
+== B. Evasion: compromised telematics forks a helper after being cut
+PASS: helper process spawned
+PASS: helper refused by allowlist 6 times (unregistered pid)
+PASS: helper attributed to sc_tcu_app by session id
+PASS: helper pid 6107179 terminated by escalation L2 (cut short: refused 6 of its 25 attempts)
+PASS: each helper killed by exactly one successful escalation
+PASS: failed kill attempts per helper bounded (max 0 of 3)
+PASS: safety chain alive after escalation
+== C. Compromised AEB (safety node): phantom braking -> CONFLICT -> MRM
+PASS: planner reports safety-security CONFLICT
+PASS: minimal-risk maneuver engaged at brake and steering
+PASS: vehicle reached standstill under MRM
+PASS: no cut of a safety arc while the vehicle moved
+PASS: AEB isolated by revocation after the controlled stop
+PASS: phantom BRAKE_REQ from isolated AEB refused (335 refused in 1 s, 0 accepted)
+PASS: eCall still delivered after isolation
+== D. Verifier rollback (fault injection: operator cuts sensor->aeb SENSOR_FRAME)
+PASS: verifier rolled back the safety-breaking cut
+PASS: SENSOR_FRAME flowing again after rollback
+== E. Shared modem stalls non-safety requests; eCall must still be served
+PASS: eCall delivered while DATA_UPLINK stalls (receive-thread pool)
+== H. Failed escalation is bounded (test mode -K: every kill attempt fails)
+PASS: helper pid 7532576 spawned
+PASS: failed kill audited as ESCALATE-FAILED exactly 3 times (log 3, audit chain 3)
+PASS: later alerts not retried (2 merged after the limit)
+PASS: no failed attempt reported as killed
+PASS: audit chain intact (audit chain intact: 47 records, head 1c6)
+== I. Review F3, measured: the helper leaves the node's session (test mode -E)
+     helper pid 7860256 left the session: setsid -> new session
+PASS: contained: every IMMOBILIZE from the detached helper refused
+GAP (F3, known): detached helper pid 7860256 not killed; attribution: 0 alert(s) naming sc_tcu_app; helper pid 7860256 IMMOBILIZE -> Operation not permitted
+== J. No attack: no false alarm, no response (30 s benign run)
+PASS: system ran normally for 30 s (SENSOR_FRAME 1->1401)
+PASS: no alert raised without an attack
+PASS: no plan, revocation, kill or MRM without an attack
+== F. Detect-to-contain latency, 5 runs (VMware guest: indicative)
+     latencies (ms): 20.96 23.27 25.60 25.82 24.99
+PASS: contain latency median 24.99 ms, max 25.82 ms (<= 250 ms)
+== G. Guard overhead with allowlist + worker pool
+sc_bench: MsgSend round trip, 20000 messages per run (platform timing is indicative)
+[  2392.357] sc_bench: guard: revocation table mapped read-only
+[  2392.494] sc_bench: guard: revocation table mapped read-only
+  guard decision only : mean 48 ns over 21000 calls
+  guard disabled      : median 2044 ns, p99 24340 ns, max 530985 ns (n=20000)
+  guard enabled       : median 2259 ns, p99 23535 ns, max 507211 ns (n=20000)
+PASS: guard decision mean 48 ns (<= 150 ns)
+== M2 result: 43 passed, 0 failed

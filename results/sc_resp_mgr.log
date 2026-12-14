@@ -1,0 +1,5 @@
+[  4632.622] sc_resp_mgr: START     response manager up, table v26  [audit #1 head a7006a7f1fe96432]
+[  4632.622] sc_resp_mgr: guard: revocation table mapped read-only
+[  4632.622] sc_resp_mgr: ready (revocation table /safecut_revtab v26, audit.log)
+[  4640.764] sc_resp_mgr: OPERATOR  plan 1 REVOKE sc_tcu_app->sc_brake_rm IMMOBILIZE (table v27)  [audit #2 head 964f92bbfca0b96d]
+[  4642.276] sc_resp_mgr: VERIFIED  operator plan 1: attack refused, all safety chains alive  [audit #3 head 8f05c8964372c151]

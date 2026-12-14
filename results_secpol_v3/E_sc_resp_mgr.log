@@ -1,0 +1,5 @@
+secpol type id 39
+[    93.520] sc_resp_mgr: audit chain resumed after 33 records
+[    93.526] sc_resp_mgr: START     response manager up, table v1  [audit #34 head cc6775b607476f34]
+[    93.526] sc_resp_mgr: guard: revocation table mapped read-only
+[    93.526] sc_resp_mgr: ready (revocation table /safecut_revtab v1, audit.log)

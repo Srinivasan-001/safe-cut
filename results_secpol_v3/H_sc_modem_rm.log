@@ -1,0 +1,3 @@
+secpol type id 38
+[   106.834] sc_modem_rm: guard: revocation table mapped read-only
+[   106.834] sc_modem_rm: ready

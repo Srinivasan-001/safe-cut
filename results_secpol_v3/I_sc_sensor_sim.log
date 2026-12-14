@@ -1,0 +1,3 @@
+secpol type id 40
+[   121.174] sc_sensor_sim: ready (period 20 ms, crash after 0 s)
+[   121.175] sc_sensor_sim: SENSOR_FRAME -> OK

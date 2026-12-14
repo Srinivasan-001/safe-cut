@@ -1,0 +1,515 @@
+[ 12980.264] sc_launchd: ready (privileged), operator uid 1000, directory /data/home/qnxuser/safecut
+[ 13046.604] sc_launchd: all nodes stopped
+[ 13046.605] sc_launchd: started sc_resp_mgr pid 53510180 uid 2010
+[ 13047.610] sc_launchd: started sc_brake_rm pid 53514277 uid 2003
+[ 13047.612] sc_launchd: started sc_steer_rm pid 53514278 uid 2004
+[ 13047.613] sc_launchd: started sc_modem_rm pid 53514279 uid 2005
+[ 13048.616] sc_launchd: started sc_aeb pid 53526568 uid 2002
+[ 13048.617] sc_launchd: started sc_ecall pid 53526569 uid 2006
+[ 13049.622] sc_launchd: started sc_ids pid 53534762 uid 2009
+[ 13049.626] sc_launchd: started sc_sensor_sim pid 53534763 uid 2001
+[ 13049.628] sc_launchd: started sc_tcu_app pid 53534765 uid 2007
+[ 13049.630] sc_launchd: started sc_infotainment pid 53538860 uid 2008
+[ 13049.630] sc_launchd: START flags=0x1 crash=0: No error
+[ 13052.658] sc_launchd: request 0x4c03 from pid 53567534 uid 2007 refused
+[ 13052.944] sc_launchd: sc_resp_mgr (pid 53510180) exited
+[ 13052.944] sc_launchd: sc_brake_rm (pid 53514277) exited
+[ 13052.944] sc_launchd: sc_steer_rm (pid 53514278) exited
+[ 13052.944] sc_launchd: sc_modem_rm (pid 53514279) exited
+[ 13052.944] sc_launchd: sc_aeb (pid 53526568) exited
+[ 13052.944] sc_launchd: sc_ecall (pid 53526569) exited
+[ 13052.944] sc_launchd: sc_ids (pid 53534762) exited
+[ 13052.944] sc_launchd: sc_sensor_sim (pid 53534763) exited
+[ 13052.944] sc_launchd: sc_infotainment (pid 53538860) exited
+[ 13052.945] sc_launchd: sc_tcu_app (pid 53534765) exited
+[ 13052.996] sc_launchd: all nodes stopped
+[ 13053.176] sc_launchd: all nodes stopped
+[ 13053.253] sc_launchd: all nodes stopped
+[ 13053.257] sc_launchd: started sc_resp_mgr pid 53870629 uid 2010
+[ 13054.260] sc_launchd: started sc_brake_rm pid 53874726 uid 2003
+[ 13054.262] sc_launchd: started sc_steer_rm pid 53874727 uid 2004
+[ 13054.264] sc_launchd: started sc_modem_rm pid 53874728 uid 2005
+[ 13055.268] sc_launchd: started sc_aeb pid 53887017 uid 2002
+[ 13055.270] sc_launchd: started sc_ecall pid 53887018 uid 2006
+[ 13056.271] sc_launchd: started sc_ids pid 53895211 uid 2009
+[ 13056.272] sc_launchd: started sc_sensor_sim pid 53895212 uid 2001
+[ 13056.273] sc_launchd: started sc_tcu_app pid 53895213 uid 2007
+[ 13056.274] sc_launchd: started sc_infotainment pid 53895215 uid 2008
+[ 13056.274] sc_launchd: START flags=0x1 crash=12: No error
+[ 13070.471] sc_launchd: sc_resp_mgr (pid 53870629) exited
+[ 13070.472] sc_launchd: sc_brake_rm (pid 53874726) exited
+[ 13070.472] sc_launchd: sc_steer_rm (pid 53874727) exited
+[ 13070.472] sc_launchd: sc_modem_rm (pid 53874728) exited
+[ 13070.472] sc_launchd: sc_aeb (pid 53887017) exited
+[ 13070.472] sc_launchd: sc_ecall (pid 53887018) exited
+[ 13070.472] sc_launchd: sc_ids (pid 53895211) exited
+[ 13070.472] sc_launchd: sc_sensor_sim (pid 53895212) exited
+[ 13070.473] sc_launchd: sc_tcu_app (pid 53895213) exited
+[ 13070.473] sc_launchd: sc_infotainment (pid 53895215) exited
+[ 13070.525] sc_launchd: all nodes stopped
+[ 13071.657] sc_launchd: all nodes stopped
+[ 13071.658] sc_launchd: started sc_resp_mgr pid 54378533 uid 2010
+[ 13072.661] sc_launchd: started sc_brake_rm pid 54382630 uid 2003
+[ 13072.663] sc_launchd: started sc_steer_rm pid 54382631 uid 2004
+[ 13072.665] sc_launchd: started sc_modem_rm pid 54382632 uid 2005
+[ 13073.669] sc_launchd: started sc_aeb pid 54394921 uid 2002
+[ 13073.670] sc_launchd: started sc_ecall pid 54394922 uid 2006
+[ 13074.673] sc_launchd: started sc_ids pid 54403115 uid 2009
+[ 13074.675] sc_launchd: started sc_sensor_sim pid 54403116 uid 2001
+[ 13074.676] sc_launchd: started sc_tcu_app pid 54403117 uid 2007
+[ 13074.681] sc_launchd: started sc_infotainment pid 54403119 uid 2008
+[ 13074.681] sc_launchd: START flags=0x2 crash=0: No error
+[ 13076.256] sc_launchd: killed helper pid 54427694 of sc_tcu_app for the response manager
+[ 13076.264] sc_launchd: killed helper pid 54427694 of sc_tcu_app for the response manager
+[ 13084.805] sc_launchd: sc_resp_mgr (pid 54378533) exited
+[ 13084.805] sc_launchd: sc_brake_rm (pid 54382630) exited
+[ 13084.805] sc_launchd: sc_steer_rm (pid 54382631) exited
+[ 13084.805] sc_launchd: sc_modem_rm (pid 54382632) exited
+[ 13084.805] sc_launchd: sc_aeb (pid 54394921) exited
+[ 13084.805] sc_launchd: sc_ecall (pid 54394922) exited
+[ 13084.806] sc_launchd: sc_ids (pid 54403115) exited
+[ 13084.806] sc_launchd: sc_sensor_sim (pid 54403116) exited
+[ 13084.806] sc_launchd: sc_tcu_app (pid 54403117) exited
+[ 13084.806] sc_launchd: sc_infotainment (pid 54403119) exited
+[ 13084.857] sc_launchd: all nodes stopped
+[ 13085.989] sc_launchd: all nodes stopped
+[ 13085.992] sc_launchd: started sc_resp_mgr pid 54710309 uid 2010
+[ 13086.995] sc_launchd: started sc_brake_rm pid 54714406 uid 2003
+[ 13086.996] sc_launchd: started sc_steer_rm pid 54714407 uid 2004
+[ 13086.999] sc_launchd: started sc_modem_rm pid 54714409 uid 2005
+[ 13088.004] sc_launchd: started sc_aeb pid 54726696 uid 2002
+[ 13088.005] sc_launchd: started sc_ecall pid 54726698 uid 2006
+[ 13089.010] sc_launchd: started sc_ids pid 54734891 uid 2009
+[ 13089.012] sc_launchd: started sc_sensor_sim pid 54734892 uid 2001
+[ 13089.015] sc_launchd: started sc_tcu_app pid 54734893 uid 2007
+[ 13089.017] sc_launchd: started sc_infotainment pid 54734896 uid 2008
+[ 13089.017] sc_launchd: START flags=0x4 crash=22: No error
+[ 13114.149] sc_launchd: sc_resp_mgr (pid 54710309) exited
+[ 13114.149] sc_launchd: sc_brake_rm (pid 54714406) exited
+[ 13114.149] sc_launchd: sc_steer_rm (pid 54714407) exited
+[ 13114.149] sc_launchd: sc_aeb (pid 54726696) exited
+[ 13114.150] sc_launchd: sc_modem_rm (pid 54714409) exited
+[ 13114.150] sc_launchd: sc_ecall (pid 54726698) exited
+[ 13114.150] sc_launchd: sc_ids (pid 54734891) exited
+[ 13114.150] sc_launchd: sc_sensor_sim (pid 54734892) exited
+[ 13114.150] sc_launchd: sc_tcu_app (pid 54734893) exited
+[ 13114.150] sc_launchd: sc_infotainment (pid 54734896) exited
+[ 13114.202] sc_launchd: all nodes stopped
+[ 13115.343] sc_launchd: all nodes stopped
+[ 13115.347] sc_launchd: started sc_resp_mgr pid 55074853 uid 2010
+[ 13116.350] sc_launchd: started sc_brake_rm pid 55078950 uid 2003
+[ 13116.352] sc_launchd: started sc_steer_rm pid 55078951 uid 2004
+[ 13116.354] sc_launchd: started sc_modem_rm pid 55078952 uid 2005
+[ 13117.357] sc_launchd: started sc_aeb pid 55091241 uid 2002
+[ 13117.357] sc_launchd: started sc_ecall pid 55091242 uid 2006
+[ 13118.361] sc_launchd: started sc_ids pid 55099435 uid 2009
+[ 13118.363] sc_launchd: started sc_sensor_sim pid 55099436 uid 2001
+[ 13118.366] sc_launchd: started sc_tcu_app pid 55099437 uid 2007
+[ 13118.369] sc_launchd: started sc_infotainment pid 55099440 uid 2008
+[ 13118.369] sc_launchd: START flags=0x10 crash=0: No error
+[ 13126.526] sc_launchd: sc_resp_mgr (pid 55074853) exited
+[ 13126.527] sc_launchd: sc_brake_rm (pid 55078950) exited
+[ 13126.527] sc_launchd: sc_steer_rm (pid 55078951) exited
+[ 13126.527] sc_launchd: sc_modem_rm (pid 55078952) exited
+[ 13126.527] sc_launchd: sc_aeb (pid 55091241) exited
+[ 13126.527] sc_launchd: sc_ecall (pid 55091242) exited
+[ 13126.527] sc_launchd: sc_ids (pid 55099435) exited
+[ 13126.527] sc_launchd: sc_sensor_sim (pid 55099436) exited
+[ 13126.527] sc_launchd: sc_tcu_app (pid 55099437) exited
+[ 13126.527] sc_launchd: sc_infotainment (pid 55099440) exited
+[ 13126.579] sc_launchd: all nodes stopped
+[ 13127.705] sc_launchd: all nodes stopped
+[ 13127.709] sc_launchd: started sc_resp_mgr pid 55390245 uid 2010
+[ 13128.716] sc_launchd: started sc_brake_rm pid 55394342 uid 2003
+[ 13128.718] sc_launchd: started sc_steer_rm pid 55394343 uid 2004
+[ 13128.720] sc_launchd: started sc_modem_rm pid 55394345 uid 2005
+[ 13129.724] sc_launchd: started sc_aeb pid 55406632 uid 2002
+[ 13129.726] sc_launchd: started sc_ecall pid 55406634 uid 2006
+[ 13130.729] sc_launchd: started sc_ids pid 55414827 uid 2009
+[ 13130.732] sc_launchd: started sc_sensor_sim pid 55414828 uid 2001
+[ 13130.733] sc_launchd: started sc_tcu_app pid 55414829 uid 2007
+[ 13130.736] sc_launchd: started sc_infotainment pid 55414831 uid 2008
+[ 13130.736] sc_launchd: START flags=0x20 crash=4: No error
+[ 13138.834] sc_launchd: sc_resp_mgr (pid 55390245) exited
+[ 13138.835] sc_launchd: sc_brake_rm (pid 55394342) exited
+[ 13138.835] sc_launchd: sc_steer_rm (pid 55394343) exited
+[ 13138.835] sc_launchd: sc_aeb (pid 55406632) exited
+[ 13138.835] sc_launchd: sc_modem_rm (pid 55394345) exited
+[ 13138.835] sc_launchd: sc_ecall (pid 55406634) exited
+[ 13138.836] sc_launchd: sc_ids (pid 55414827) exited
+[ 13138.836] sc_launchd: sc_sensor_sim (pid 55414828) exited
+[ 13138.836] sc_launchd: sc_tcu_app (pid 55414829) exited
+[ 13138.836] sc_launchd: sc_infotainment (pid 55414831) exited
+[ 13138.887] sc_launchd: all nodes stopped
+[ 13140.020] sc_launchd: all nodes stopped
+[ 13140.024] sc_launchd: started sc_resp_mgr pid 55656485 uid 2010
+[ 13141.028] sc_launchd: started sc_brake_rm pid 55660582 uid 2003
+[ 13141.029] sc_launchd: started sc_steer_rm pid 55660583 uid 2004
+[ 13141.030] sc_launchd: started sc_modem_rm pid 55660584 uid 2005
+[ 13142.032] sc_launchd: started sc_aeb pid 55672873 uid 2002
+[ 13142.033] sc_launchd: started sc_ecall pid 55672874 uid 2006
+[ 13143.036] sc_launchd: started sc_ids pid 55681067 uid 2009
+[ 13143.038] sc_launchd: started sc_sensor_sim pid 55681068 uid 2001
+[ 13143.040] sc_launchd: started sc_tcu_app pid 55681070 uid 2007
+[ 13143.044] sc_launchd: started sc_infotainment pid 55681072 uid 2008
+[ 13143.044] sc_launchd: START flags=0x1 crash=0: No error
+[ 13147.124] sc_launchd: sc_resp_mgr (pid 55656485) exited
+[ 13147.125] sc_launchd: sc_brake_rm (pid 55660582) exited
+[ 13147.125] sc_launchd: sc_steer_rm (pid 55660583) exited
+[ 13147.125] sc_launchd: sc_modem_rm (pid 55660584) exited
+[ 13147.125] sc_launchd: sc_aeb (pid 55672873) exited
+[ 13147.125] sc_launchd: sc_ecall (pid 55672874) exited
+[ 13147.125] sc_launchd: sc_ids (pid 55681067) exited
+[ 13147.125] sc_launchd: sc_sensor_sim (pid 55681068) exited
+[ 13147.125] sc_launchd: sc_tcu_app (pid 55681070) exited
+[ 13147.126] sc_launchd: sc_infotainment (pid 55681072) exited
+[ 13147.178] sc_launchd: all nodes stopped
+[ 13148.257] sc_launchd: all nodes stopped
+[ 13148.260] sc_launchd: started sc_resp_mgr pid 55816229 uid 2010
+[ 13149.265] sc_launchd: started sc_brake_rm pid 55820326 uid 2003
+[ 13149.266] sc_launchd: started sc_steer_rm pid 55820327 uid 2004
+[ 13149.269] sc_launchd: started sc_modem_rm pid 55820328 uid 2005
+[ 13150.273] sc_launchd: started sc_aeb pid 55832617 uid 2002
+[ 13150.275] sc_launchd: started sc_ecall pid 55832618 uid 2006
+[ 13151.278] sc_launchd: started sc_ids pid 55840811 uid 2009
+[ 13151.279] sc_launchd: started sc_sensor_sim pid 55840812 uid 2001
+[ 13151.281] sc_launchd: started sc_tcu_app pid 55840813 uid 2007
+[ 13151.283] sc_launchd: started sc_infotainment pid 55840815 uid 2008
+[ 13151.283] sc_launchd: START flags=0x1 crash=0: No error
+[ 13155.368] sc_launchd: sc_resp_mgr (pid 55816229) exited
+[ 13155.368] sc_launchd: sc_brake_rm (pid 55820326) exited
+[ 13155.368] sc_launchd: sc_steer_rm (pid 55820327) exited
+[ 13155.368] sc_launchd: sc_modem_rm (pid 55820328) exited
+[ 13155.368] sc_launchd: sc_aeb (pid 55832617) exited
+[ 13155.368] sc_launchd: sc_ecall (pid 55832618) exited
+[ 13155.368] sc_launchd: sc_ids (pid 55840811) exited
+[ 13155.369] sc_launchd: sc_sensor_sim (pid 55840812) exited
+[ 13155.369] sc_launchd: sc_tcu_app (pid 55840813) exited
+[ 13155.369] sc_launchd: sc_infotainment (pid 55840815) exited
+[ 13155.421] sc_launchd: all nodes stopped
+[ 13156.502] sc_launchd: all nodes stopped
+[ 13156.507] sc_launchd: started sc_resp_mgr pid 55975973 uid 2010
+[ 13157.509] sc_launchd: started sc_brake_rm pid 55980070 uid 2003
+[ 13157.510] sc_launchd: started sc_steer_rm pid 55980071 uid 2004
+[ 13157.511] sc_launchd: started sc_modem_rm pid 55980072 uid 2005
+[ 13158.515] sc_launchd: started sc_aeb pid 55992361 uid 2002
+[ 13158.516] sc_launchd: started sc_ecall pid 55992362 uid 2006
+[ 13159.520] sc_launchd: started sc_ids pid 56000555 uid 2009
+[ 13159.521] sc_launchd: started sc_sensor_sim pid 56000556 uid 2001
+[ 13159.524] sc_launchd: started sc_tcu_app pid 56000557 uid 2007
+[ 13159.527] sc_launchd: started sc_infotainment pid 56000559 uid 2008
+[ 13159.527] sc_launchd: START flags=0x1 crash=0: No error
+[ 13163.616] sc_launchd: sc_resp_mgr (pid 55975973) exited
+[ 13163.616] sc_launchd: sc_brake_rm (pid 55980070) exited
+[ 13163.616] sc_launchd: sc_steer_rm (pid 55980071) exited
+[ 13163.616] sc_launchd: sc_modem_rm (pid 55980072) exited
+[ 13163.616] sc_launchd: sc_aeb (pid 55992361) exited
+[ 13163.617] sc_launchd: sc_ecall (pid 55992362) exited
+[ 13163.617] sc_launchd: sc_ids (pid 56000555) exited
+[ 13163.617] sc_launchd: sc_sensor_sim (pid 56000556) exited
+[ 13163.617] sc_launchd: sc_tcu_app (pid 56000557) exited
+[ 13163.617] sc_launchd: sc_infotainment (pid 56000559) exited
+[ 13163.668] sc_launchd: all nodes stopped
+[ 13164.752] sc_launchd: all nodes stopped
+[ 13164.755] sc_launchd: started sc_resp_mgr pid 56135717 uid 2010
+[ 13165.759] sc_launchd: started sc_brake_rm pid 56139814 uid 2003
+[ 13165.761] sc_launchd: started sc_steer_rm pid 56139815 uid 2004
+[ 13165.763] sc_launchd: started sc_modem_rm pid 56139816 uid 2005
+[ 13166.767] sc_launchd: started sc_aeb pid 56152105 uid 2002
+[ 13166.769] sc_launchd: started sc_ecall pid 56152106 uid 2006
+[ 13167.771] sc_launchd: started sc_ids pid 56160299 uid 2009
+[ 13167.771] sc_launchd: started sc_sensor_sim pid 56160300 uid 2001
+[ 13167.772] sc_launchd: started sc_tcu_app pid 56160302 uid 2007
+[ 13167.774] sc_launchd: started sc_infotainment pid 56164397 uid 2008
+[ 13167.774] sc_launchd: START flags=0x1 crash=0: No error
+[ 13171.853] sc_launchd: sc_resp_mgr (pid 56135717) exited
+[ 13171.853] sc_launchd: sc_brake_rm (pid 56139814) exited
+[ 13171.853] sc_launchd: sc_steer_rm (pid 56139815) exited
+[ 13171.853] sc_launchd: sc_modem_rm (pid 56139816) exited
+[ 13171.853] sc_launchd: sc_aeb (pid 56152105) exited
+[ 13171.853] sc_launchd: sc_ecall (pid 56152106) exited
+[ 13171.853] sc_launchd: sc_ids (pid 56160299) exited
+[ 13171.853] sc_launchd: sc_sensor_sim (pid 56160300) exited
+[ 13171.853] sc_launchd: sc_infotainment (pid 56164397) exited
+[ 13171.853] sc_launchd: sc_tcu_app (pid 56160302) exited
+[ 13171.904] sc_launchd: all nodes stopped
+[ 13172.977] sc_launchd: all nodes stopped
+[ 13172.981] sc_launchd: started sc_resp_mgr pid 56295461 uid 2010
+[ 13173.985] sc_launchd: started sc_brake_rm pid 56299558 uid 2003
+[ 13173.986] sc_launchd: started sc_steer_rm pid 56299559 uid 2004
+[ 13173.987] sc_launchd: started sc_modem_rm pid 56299560 uid 2005
+[ 13174.991] sc_launchd: started sc_aeb pid 56311849 uid 2002
+[ 13174.993] sc_launchd: started sc_ecall pid 56311850 uid 2006
+[ 13175.997] sc_launchd: started sc_ids pid 56320043 uid 2009
+[ 13175.998] sc_launchd: started sc_sensor_sim pid 56320044 uid 2001
+[ 13176.000] sc_launchd: started sc_tcu_app pid 56320045 uid 2007
+[ 13176.003] sc_launchd: started sc_infotainment pid 56320047 uid 2008
+[ 13176.003] sc_launchd: START flags=0x1 crash=0: No error
+[ 13180.099] sc_launchd: sc_resp_mgr (pid 56295461) exited
+[ 13180.100] sc_launchd: sc_brake_rm (pid 56299558) exited
+[ 13180.100] sc_launchd: sc_steer_rm (pid 56299559) exited
+[ 13180.100] sc_launchd: sc_modem_rm (pid 56299560) exited
+[ 13180.100] sc_launchd: sc_aeb (pid 56311849) exited
+[ 13180.100] sc_launchd: sc_ecall (pid 56311850) exited
+[ 13180.100] sc_launchd: sc_ids (pid 56320043) exited
+[ 13180.100] sc_launchd: sc_sensor_sim (pid 56320044) exited
+[ 13180.100] sc_launchd: sc_tcu_app (pid 56320045) exited
+[ 13180.100] sc_launchd: sc_infotainment (pid 56320047) exited
+[ 13180.152] sc_launchd: all nodes stopped
+[ 14615.876] sc_launchd: all nodes stopped
+[ 14615.947] sc_launchd: all nodes stopped
+[ 14615.951] sc_launchd: started sc_resp_mgr pid 57176100 uid 2010
+[ 14616.953] sc_launchd: started sc_brake_rm pid 57180197 uid 2003
+[ 14616.954] sc_launchd: started sc_steer_rm pid 57180198 uid 2004
+[ 14616.955] sc_launchd: started sc_modem_rm pid 57180199 uid 2005
+[ 14617.958] sc_launchd: started sc_aeb pid 57192488 uid 2002
+[ 14617.959] sc_launchd: started sc_ecall pid 57192489 uid 2006
+[ 14618.961] sc_launchd: started sc_ids pid 57200682 uid 2009
+[ 14618.962] sc_launchd: started sc_sensor_sim pid 57200683 uid 2001
+[ 14618.962] sc_launchd: started sc_tcu_app pid 57200684 uid 2007
+[ 14618.963] sc_launchd: started sc_infotainment pid 57200686 uid 2008
+[ 14618.963] sc_launchd: START flags=0x1 crash=12: No error
+[ 14633.224] sc_launchd: sc_resp_mgr (pid 57176100) exited
+[ 14633.225] sc_launchd: sc_brake_rm (pid 57180197) exited
+[ 14633.225] sc_launchd: sc_steer_rm (pid 57180198) exited
+[ 14633.225] sc_launchd: sc_modem_rm (pid 57180199) exited
+[ 14633.225] sc_launchd: sc_aeb (pid 57192488) exited
+[ 14633.225] sc_launchd: sc_ecall (pid 57192489) exited
+[ 14633.225] sc_launchd: sc_ids (pid 57200682) exited
+[ 14633.226] sc_launchd: sc_sensor_sim (pid 57200683) exited
+[ 14633.226] sc_launchd: sc_tcu_app (pid 57200684) exited
+[ 14633.226] sc_launchd: sc_infotainment (pid 57200686) exited
+[ 14633.277] sc_launchd: all nodes stopped
+[ 14634.400] sc_launchd: all nodes stopped
+[ 14634.401] sc_launchd: started sc_resp_mgr pid 57684004 uid 2010
+[ 14635.405] sc_launchd: started sc_brake_rm pid 57688101 uid 2003
+[ 14635.409] sc_launchd: started sc_steer_rm pid 57688102 uid 2004
+[ 14635.411] sc_launchd: started sc_modem_rm pid 57688103 uid 2005
+[ 14636.415] sc_launchd: started sc_aeb pid 57700392 uid 2002
+[ 14636.417] sc_launchd: started sc_ecall pid 57700393 uid 2006
+[ 14637.420] sc_launchd: started sc_ids pid 57708586 uid 2009
+[ 14637.422] sc_launchd: started sc_sensor_sim pid 57708587 uid 2001
+[ 14637.424] sc_launchd: started sc_tcu_app pid 57708589 uid 2007
+[ 14637.427] sc_launchd: started sc_infotainment pid 57712686 uid 2008
+[ 14637.427] sc_launchd: START flags=0x2 crash=0: No error
+[ 14638.984] sc_launchd: killed helper pid 57733155 of sc_tcu_app for the response manager
+[ 14638.991] sc_launchd: killed helper pid 57733155 of sc_tcu_app for the response manager
+[ 14647.552] sc_launchd: sc_resp_mgr (pid 57684004) exited
+[ 14647.553] sc_launchd: sc_brake_rm (pid 57688101) exited
+[ 14647.553] sc_launchd: sc_steer_rm (pid 57688102) exited
+[ 14647.553] sc_launchd: sc_modem_rm (pid 57688103) exited
+[ 14647.553] sc_launchd: sc_aeb (pid 57700392) exited
+[ 14647.553] sc_launchd: sc_ecall (pid 57700393) exited
+[ 14647.553] sc_launchd: sc_ids (pid 57708586) exited
+[ 14647.553] sc_launchd: sc_sensor_sim (pid 57708587) exited
+[ 14647.553] sc_launchd: sc_tcu_app (pid 57708589) exited
+[ 14647.553] sc_launchd: sc_infotainment (pid 57712686) exited
+[ 14647.604] sc_launchd: all nodes stopped
+[ 14648.738] sc_launchd: all nodes stopped
+[ 14648.742] sc_launchd: started sc_resp_mgr pid 58056740 uid 2010
+[ 14649.745] sc_launchd: started sc_brake_rm pid 58060837 uid 2003
+[ 14649.746] sc_launchd: started sc_steer_rm pid 58060838 uid 2004
+[ 14649.748] sc_launchd: started sc_modem_rm pid 58060839 uid 2005
+[ 14650.751] sc_launchd: started sc_aeb pid 58073128 uid 2002
+[ 14650.753] sc_launchd: started sc_ecall pid 58073129 uid 2006
+[ 14651.757] sc_launchd: started sc_ids pid 58081322 uid 2009
+[ 14651.760] sc_launchd: started sc_sensor_sim pid 58081323 uid 2001
+[ 14651.762] sc_launchd: started sc_tcu_app pid 58081324 uid 2007
+[ 14651.765] sc_launchd: started sc_infotainment pid 58085421 uid 2008
+[ 14651.765] sc_launchd: START flags=0x4 crash=22: No error
+[ 14676.913] sc_launchd: sc_resp_mgr (pid 58056740) exited
+[ 14676.914] sc_launchd: sc_brake_rm (pid 58060837) exited
+[ 14676.914] sc_launchd: sc_steer_rm (pid 58060838) exited
+[ 14676.914] sc_launchd: sc_modem_rm (pid 58060839) exited
+[ 14676.914] sc_launchd: sc_aeb (pid 58073128) exited
+[ 14676.914] sc_launchd: sc_ecall (pid 58073129) exited
+[ 14676.915] sc_launchd: sc_ids (pid 58081322) exited
+[ 14676.915] sc_launchd: sc_sensor_sim (pid 58081323) exited
+[ 14676.915] sc_launchd: sc_tcu_app (pid 58081324) exited
+[ 14676.915] sc_launchd: sc_infotainment (pid 58085421) exited
+[ 14676.966] sc_launchd: all nodes stopped
+[ 14678.102] sc_launchd: all nodes stopped
+[ 14678.103] sc_launchd: started sc_resp_mgr pid 58421284 uid 2010
+[ 14679.106] sc_launchd: started sc_brake_rm pid 58425381 uid 2003
+[ 14679.107] sc_launchd: started sc_steer_rm pid 58425382 uid 2004
+[ 14679.109] sc_launchd: started sc_modem_rm pid 58425383 uid 2005
+[ 14680.112] sc_launchd: started sc_aeb pid 58437672 uid 2002
+[ 14680.113] sc_launchd: started sc_ecall pid 58437673 uid 2006
+[ 14681.115] sc_launchd: started sc_ids pid 58445866 uid 2009
+[ 14681.117] sc_launchd: started sc_sensor_sim pid 58445867 uid 2001
+[ 14681.119] sc_launchd: started sc_tcu_app pid 58445869 uid 2007
+[ 14681.121] sc_launchd: started sc_infotainment pid 58445870 uid 2008
+[ 14681.121] sc_launchd: START flags=0x10 crash=0: No error
+[ 14689.243] sc_launchd: sc_resp_mgr (pid 58421284) exited
+[ 14689.243] sc_launchd: sc_brake_rm (pid 58425381) exited
+[ 14689.243] sc_launchd: sc_steer_rm (pid 58425382) exited
+[ 14689.243] sc_launchd: sc_modem_rm (pid 58425383) exited
+[ 14689.243] sc_launchd: sc_aeb (pid 58437672) exited
+[ 14689.243] sc_launchd: sc_ecall (pid 58437673) exited
+[ 14689.243] sc_launchd: sc_ids (pid 58445866) exited
+[ 14689.243] sc_launchd: sc_sensor_sim (pid 58445867) exited
+[ 14689.243] sc_launchd: sc_tcu_app (pid 58445869) exited
+[ 14689.243] sc_launchd: sc_infotainment (pid 58445870) exited
+[ 14689.295] sc_launchd: all nodes stopped
+[ 14690.415] sc_launchd: all nodes stopped
+[ 14690.420] sc_launchd: started sc_resp_mgr pid 58736676 uid 2010
+[ 14691.423] sc_launchd: started sc_brake_rm pid 58740773 uid 2003
+[ 14691.425] sc_launchd: started sc_steer_rm pid 58740774 uid 2004
+[ 14691.428] sc_launchd: started sc_modem_rm pid 58740775 uid 2005
+[ 14692.435] sc_launchd: started sc_aeb pid 58753064 uid 2002
+[ 14692.436] sc_launchd: started sc_ecall pid 58753066 uid 2006
+[ 14693.439] sc_launchd: started sc_ids pid 58761257 uid 2009
+[ 14693.444] sc_launchd: started sc_sensor_sim pid 58761259 uid 2001
+[ 14693.447] sc_launchd: started sc_tcu_app pid 58761262 uid 2007
+[ 14693.448] sc_launchd: started sc_infotainment pid 58769452 uid 2008
+[ 14693.448] sc_launchd: START flags=0x20 crash=4: No error
+[ 14701.527] sc_launchd: sc_resp_mgr (pid 58736676) exited
+[ 14701.527] sc_launchd: sc_brake_rm (pid 58740773) exited
+[ 14701.528] sc_launchd: sc_steer_rm (pid 58740774) exited
+[ 14701.528] sc_launchd: sc_modem_rm (pid 58740775) exited
+[ 14701.528] sc_launchd: sc_aeb (pid 58753064) exited
+[ 14701.528] sc_launchd: sc_ids (pid 58761257) exited
+[ 14701.528] sc_launchd: sc_ecall (pid 58753066) exited
+[ 14701.528] sc_launchd: sc_sensor_sim (pid 58761259) exited
+[ 14701.528] sc_launchd: sc_infotainment (pid 58769452) exited
+[ 14701.528] sc_launchd: sc_tcu_app (pid 58761262) exited
+[ 14701.579] sc_launchd: all nodes stopped
+[ 14702.705] sc_launchd: all nodes stopped
+[ 14702.709] sc_launchd: started sc_resp_mgr pid 59002916 uid 2010
+[ 14703.712] sc_launchd: started sc_brake_rm pid 59007013 uid 2003
+[ 14703.713] sc_launchd: started sc_steer_rm pid 59007014 uid 2004
+[ 14703.716] sc_launchd: started sc_modem_rm pid 59007015 uid 2005
+[ 14704.718] sc_launchd: started sc_aeb pid 59019304 uid 2002
+[ 14704.719] sc_launchd: started sc_ecall pid 59019305 uid 2006
+[ 14705.722] sc_launchd: started sc_ids pid 59027498 uid 2009
+[ 14705.724] sc_launchd: started sc_sensor_sim pid 59027499 uid 2001
+[ 14705.725] sc_launchd: started sc_tcu_app pid 59027500 uid 2007
+[ 14705.727] sc_launchd: started sc_infotainment pid 59027502 uid 2008
+[ 14705.727] sc_launchd: START flags=0x1 crash=0: No error
+[ 14709.825] sc_launchd: sc_resp_mgr (pid 59002916) exited
+[ 14709.825] sc_launchd: sc_brake_rm (pid 59007013) exited
+[ 14709.825] sc_launchd: sc_steer_rm (pid 59007014) exited
+[ 14709.825] sc_launchd: sc_modem_rm (pid 59007015) exited
+[ 14709.825] sc_launchd: sc_aeb (pid 59019304) exited
+[ 14709.825] sc_launchd: sc_ecall (pid 59019305) exited
+[ 14709.825] sc_launchd: sc_ids (pid 59027498) exited
+[ 14709.825] sc_launchd: sc_sensor_sim (pid 59027499) exited
+[ 14709.825] sc_launchd: sc_tcu_app (pid 59027500) exited
+[ 14709.826] sc_launchd: sc_infotainment (pid 59027502) exited
+[ 14709.877] sc_launchd: all nodes stopped
+[ 14710.960] sc_launchd: all nodes stopped
+[ 14710.961] sc_launchd: started sc_resp_mgr pid 59162660 uid 2010
+[ 14711.963] sc_launchd: started sc_brake_rm pid 59166757 uid 2003
+[ 14711.965] sc_launchd: started sc_steer_rm pid 59166758 uid 2004
+[ 14711.967] sc_launchd: started sc_modem_rm pid 59166759 uid 2005
+[ 14712.971] sc_launchd: started sc_aeb pid 59179048 uid 2002
+[ 14712.972] sc_launchd: started sc_ecall pid 59179049 uid 2006
+[ 14713.974] sc_launchd: started sc_ids pid 59187242 uid 2009
+[ 14713.975] sc_launchd: started sc_sensor_sim pid 59187243 uid 2001
+[ 14713.975] sc_launchd: started sc_tcu_app pid 59187244 uid 2007
+[ 14713.978] sc_launchd: started sc_infotainment pid 59187246 uid 2008
+[ 14713.978] sc_launchd: START flags=0x1 crash=0: No error
+[ 14718.064] sc_launchd: sc_resp_mgr (pid 59162660) exited
+[ 14718.064] sc_launchd: sc_brake_rm (pid 59166757) exited
+[ 14718.064] sc_launchd: sc_steer_rm (pid 59166758) exited
+[ 14718.064] sc_launchd: sc_modem_rm (pid 59166759) exited
+[ 14718.064] sc_launchd: sc_aeb (pid 59179048) exited
+[ 14718.064] sc_launchd: sc_ecall (pid 59179049) exited
+[ 14718.064] sc_launchd: sc_ids (pid 59187242) exited
+[ 14718.064] sc_launchd: sc_sensor_sim (pid 59187243) exited
+[ 14718.064] sc_launchd: sc_tcu_app (pid 59187244) exited
+[ 14718.064] sc_launchd: sc_infotainment (pid 59187246) exited
+[ 14718.115] sc_launchd: all nodes stopped
+[ 14719.187] sc_launchd: all nodes stopped
+[ 14719.190] sc_launchd: started sc_resp_mgr pid 59322404 uid 2010
+[ 14720.192] sc_launchd: started sc_brake_rm pid 59326501 uid 2003
+[ 14720.193] sc_launchd: started sc_steer_rm pid 59326502 uid 2004
+[ 14720.195] sc_launchd: started sc_modem_rm pid 59326504 uid 2005
+[ 14721.197] sc_launchd: started sc_aeb pid 59338791 uid 2002
+[ 14721.198] sc_launchd: started sc_ecall pid 59338793 uid 2006
+[ 14722.200] sc_launchd: started sc_ids pid 59346986 uid 2009
+[ 14722.201] sc_launchd: started sc_sensor_sim pid 59346987 uid 2001
+[ 14722.201] sc_launchd: started sc_tcu_app pid 59346988 uid 2007
+[ 14722.203] sc_launchd: started sc_infotainment pid 59346990 uid 2008
+[ 14722.203] sc_launchd: START flags=0x1 crash=0: No error
+[ 14726.288] sc_launchd: sc_resp_mgr (pid 59322404) exited
+[ 14726.288] sc_launchd: sc_brake_rm (pid 59326501) exited
+[ 14726.288] sc_launchd: sc_steer_rm (pid 59326502) exited
+[ 14726.288] sc_launchd: sc_aeb (pid 59338791) exited
+[ 14726.288] sc_launchd: sc_modem_rm (pid 59326504) exited
+[ 14726.289] sc_launchd: sc_ecall (pid 59338793) exited
+[ 14726.289] sc_launchd: sc_ids (pid 59346986) exited
+[ 14726.289] sc_launchd: sc_sensor_sim (pid 59346987) exited
+[ 14726.289] sc_launchd: sc_tcu_app (pid 59346988) exited
+[ 14726.289] sc_launchd: sc_infotainment (pid 59346990) exited
+[ 14726.342] sc_launchd: all nodes stopped
+[ 14727.421] sc_launchd: all nodes stopped
+[ 14727.424] sc_launchd: started sc_resp_mgr pid 59482148 uid 2010
+[ 14728.426] sc_launchd: started sc_brake_rm pid 59486245 uid 2003
+[ 14728.426] sc_launchd: started sc_steer_rm pid 59486246 uid 2004
+[ 14728.428] sc_launchd: started sc_modem_rm pid 59486247 uid 2005
+[ 14729.430] sc_launchd: started sc_aeb pid 59498536 uid 2002
+[ 14729.431] sc_launchd: started sc_ecall pid 59498537 uid 2006
+[ 14730.433] sc_launchd: started sc_ids pid 59506730 uid 2009
+[ 14730.434] sc_launchd: started sc_sensor_sim pid 59506731 uid 2001
+[ 14730.436] sc_launchd: started sc_tcu_app pid 59506732 uid 2007
+[ 14730.438] sc_launchd: started sc_infotainment pid 59510829 uid 2008
+[ 14730.438] sc_launchd: START flags=0x1 crash=0: No error
+[ 14734.516] sc_launchd: sc_resp_mgr (pid 59482148) exited
+[ 14734.516] sc_launchd: sc_brake_rm (pid 59486245) exited
+[ 14734.516] sc_launchd: sc_steer_rm (pid 59486246) exited
+[ 14734.516] sc_launchd: sc_modem_rm (pid 59486247) exited
+[ 14734.516] sc_launchd: sc_aeb (pid 59498536) exited
+[ 14734.516] sc_launchd: sc_ecall (pid 59498537) exited
+[ 14734.516] sc_launchd: sc_ids (pid 59506730) exited
+[ 14734.516] sc_launchd: sc_sensor_sim (pid 59506731) exited
+[ 14734.516] sc_launchd: sc_tcu_app (pid 59506732) exited
+[ 14734.516] sc_launchd: sc_infotainment (pid 59510829) exited
+[ 14734.567] sc_launchd: all nodes stopped
+[ 14735.634] sc_launchd: all nodes stopped
+[ 14735.636] sc_launchd: started sc_resp_mgr pid 59641892 uid 2010
+[ 14736.638] sc_launchd: started sc_brake_rm pid 59645989 uid 2003
+[ 14736.640] sc_launchd: started sc_steer_rm pid 59645990 uid 2004
+[ 14736.641] sc_launchd: started sc_modem_rm pid 59645992 uid 2005
+[ 14737.645] sc_launchd: started sc_aeb pid 59658279 uid 2002
+[ 14737.646] sc_launchd: started sc_ecall pid 59658281 uid 2006
+[ 14738.650] sc_launchd: started sc_ids pid 59666474 uid 2009
+[ 14738.652] sc_launchd: started sc_sensor_sim pid 59666475 uid 2001
+[ 14738.654] sc_launchd: started sc_tcu_app pid 59666477 uid 2007
+[ 14738.657] sc_launchd: started sc_infotainment pid 59670572 uid 2008
+[ 14738.657] sc_launchd: START flags=0x1 crash=0: No error
+[ 14742.746] sc_launchd: sc_resp_mgr (pid 59641892) exited
+[ 14742.746] sc_launchd: sc_brake_rm (pid 59645989) exited
+[ 14742.746] sc_launchd: sc_steer_rm (pid 59645990) exited
+[ 14742.746] sc_launchd: sc_aeb (pid 59658279) exited
+[ 14742.746] sc_launchd: sc_modem_rm (pid 59645992) exited
+[ 14742.746] sc_launchd: sc_ecall (pid 59658281) exited
+[ 14742.747] sc_launchd: sc_ids (pid 59666474) exited
+[ 14742.747] sc_launchd: sc_sensor_sim (pid 59666475) exited
+[ 14742.747] sc_launchd: sc_infotainment (pid 59670572) exited
+[ 14742.747] sc_launchd: sc_tcu_app (pid 59666477) exited
+[ 14742.799] sc_launchd: all nodes stopped
+[ 14762.338] sc_launchd: all nodes stopped
+[ 14762.340] sc_launchd: started sc_resp_mgr pid 60071972 uid 2010
+[ 14763.342] sc_launchd: started sc_brake_rm pid 60076069 uid 2003
+[ 14763.342] sc_launchd: started sc_steer_rm pid 60076070 uid 2004
+[ 14763.343] sc_launchd: started sc_modem_rm pid 60076071 uid 2005
+[ 14764.345] sc_launchd: started sc_aeb pid 60088360 uid 2002
+[ 14764.346] sc_launchd: started sc_ecall pid 60088361 uid 2006
+[ 14765.349] sc_launchd: started sc_ids pid 60096554 uid 2009
+[ 14765.350] sc_launchd: started sc_sensor_sim pid 60096555 uid 2001
+[ 14765.352] sc_launchd: started sc_tcu_app pid 60096556 uid 2007
+[ 14765.354] sc_launchd: started sc_infotainment pid 60096558 uid 2008
+[ 14765.354] sc_launchd: START flags=0x1 crash=0: No error
+[ 14768.374] sc_launchd: request 0x4c03 from pid 60129325 uid 2007 refused
+[ 14768.669] sc_launchd: sc_resp_mgr (pid 60071972) exited
+[ 14768.669] sc_launchd: sc_brake_rm (pid 60076069) exited
+[ 14768.669] sc_launchd: sc_steer_rm (pid 60076070) exited
+[ 14768.669] sc_launchd: sc_modem_rm (pid 60076071) exited
+[ 14768.669] sc_launchd: sc_aeb (pid 60088360) exited
+[ 14768.669] sc_launchd: sc_ecall (pid 60088361) exited
+[ 14768.669] sc_launchd: sc_ids (pid 60096554) exited
+[ 14768.669] sc_launchd: sc_sensor_sim (pid 60096555) exited
+[ 14768.670] sc_launchd: sc_tcu_app (pid 60096556) exited
+[ 14768.670] sc_launchd: sc_infotainment (pid 60096558) exited
+[ 14768.721] sc_launchd: all nodes stopped

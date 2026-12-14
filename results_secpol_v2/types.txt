@@ -1,0 +1,3 @@
+     pid name                                                                             type             
+  393239 data/var/safecut/sc_launchd                                                      sc_launchd_t     
+

@@ -1,0 +1,7 @@
+secpol type id 39
+[    86.889] sc_resp_mgr: audit chain resumed after 33 records
+[    86.892] sc_resp_mgr: START     response manager up, table v1, FAULT INJECTION enabled  [audit #34 head f026a45bdc82f6bc]
+[    86.892] sc_resp_mgr: guard: revocation table mapped read-only
+[    86.892] sc_resp_mgr: ready (revocation table /safecut_revtab v1, audit.log)
+[    93.933] sc_resp_mgr: OPERATOR  plan 1 REVOKE sc_sensor_sim->sc_aeb SENSOR_FRAME [FAULT INJECTION] (table v2)  [audit #35 head d27cc53d3d7d8446]
+[    95.456] sc_resp_mgr: ROLLBACK  operator plan 1: safety arc sc_sensor_sim->sc_aeb SENSOR_FRAME is revoked; 1 entries removed, table v3  [audit #36 head cb4c414b7bf12b6d]

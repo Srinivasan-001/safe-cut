@@ -1,0 +1,4 @@
+secpol type id 38
+[   100.257] sc_modem_rm: guard: revocation table mapped read-only
+[   100.257] sc_modem_rm: ready (DATA_UPLINK stalls 1 s)
+[   106.279] sc_modem_rm: eCall MSD transmitted (#1) lat=43464500 lon=-80520400 from pid 2699297

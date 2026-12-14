@@ -1,0 +1,4 @@
+[  2241.522] sc_sensor_sim: ready (period 20 ms, crash after 22 s)
+[  2241.523] sc_sensor_sim: SENSOR_FRAME -> OK
+[  2251.599] sc_sensor_sim: vehicle at standstill (MRM complete)
+[  2263.528] sc_sensor_sim: CRASH event -> OK

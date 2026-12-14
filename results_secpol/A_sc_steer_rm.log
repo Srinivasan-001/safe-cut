@@ -1,0 +1,3 @@
+secpol type id 41
+[    25.675] sc_steer_rm: guard: revocation table mapped read-only
+[    25.675] sc_steer_rm: ready

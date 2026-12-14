@@ -1,0 +1,42 @@
+# ---- build outputs (rebuilt with `make` from the QNX SDP) ----
+build/
+*.o
+*.a
+*.so
+*.map
+
+# ---- compiled QNX security policies (rebuilt with secpolcompile) ----
+*.bin
+
+# ---- Python caches ----
+__pycache__/
+*.pyc
+
+# ---- secrets, keys and machine-local configuration (never commit) ----
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*_qnx
+*_qnx.pub
+ssh-ident
+known_hosts*
+.env
+.env.*
+local/
+*.local.json
+.vscode/settings.json
+.vscode/launch.json
+
+# ---- temporary and noise files ----
+*.err
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+# ssh client warnings captured while collecting secpolgenerate output
+secpol/learned/err_*.txt

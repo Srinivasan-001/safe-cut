@@ -1,0 +1,4 @@
+secpol type id 38
+[    51.658] sc_modem_rm: guard: revocation table mapped read-only
+[    51.658] sc_modem_rm: ready
+[    75.675] sc_modem_rm: eCall MSD transmitted (#1) lat=43464500 lon=-80520400 from pid 2097184

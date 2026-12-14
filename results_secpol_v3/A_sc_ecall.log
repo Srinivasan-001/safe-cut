@@ -1,0 +1,5 @@
+secpol type id 35
+[    21.043] sc_ecall: guard: revocation table mapped read-only
+[    21.043] sc_ecall: ready (modem coid=1073741826)
+[    34.067] sc_ecall: CRASH severity=3: starting eCall
+[    34.067] sc_ecall: eCall DELIVERED

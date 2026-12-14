@@ -1,0 +1,6 @@
+[PASS] declared_arcs_are_found_and_others_are_not
+[PASS] no_duplicate_arcs
+[PASS] safety_and_control_flags
+[PASS] every_chain_arc_is_flagged_safety
+[PASS] goals_and_induces_present
+5/5 tests passed

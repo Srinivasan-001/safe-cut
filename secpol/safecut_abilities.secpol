@@ -1,0 +1,54 @@
+# SAFE-CUT abilities for the SECURE image.
+# Reviewed by hand from secpolgenerate's learning run (secpol/learned/policy.txt,
+# 2026-12-13) and reduced to what the design needs. Channel rules are NOT here:
+# they are generated from config/topology.json (secpol/safecut.secpol).
+
+# sc_launchd (root, started once at boot):
+#  - settypeid: enter exactly the ten node types (derive_type rules)
+#  - setuid/setgid 1000: act as the operator for logs/ (seteuid, never root files)
+#  - setuid/setgid 2010: act as the response manager to reset the audit log
+#  - signal 0/9/15: liveness checks, stop and kill its own node groups, kill broker
+#  - iofunc/chown: hand the audit directory to the response manager
+#  - devb_t/pipe_t: the file system and pipes (also as the operator: nonroot)
+#  - getid (ROOT block only, never nonroot): the kill broker checks that a
+#    helper is in the session of one of its nodes (getsid). NOT LEARNED: on
+#    the learning image the response manager could kill helpers directly, so
+#    the broker never ran. Found missing on the secure image by m2_check
+#    scenario B ("kill broker: pid N refused (Operation not permitted)").
+allow sc_launchd_t self:ability {
+    setuid:1000,2010
+    setgid:1000,2010
+    signal:0,9,15
+    channel_connect:devb_t,pipe_t
+    settypeid:sc_aeb_t,sc_brake_rm_t,sc_ecall_t,sc_ids_t,sc_infotainment_t,sc_modem_rm_t,sc_resp_mgr_t,sc_sensor_sim_t,sc_steer_rm_t,sc_tcu_app_t
+    iofunc/chown
+    getid
+};
+allow sc_launchd_t self:ability {
+    nonroot
+    channel_connect:devb_t
+};
+
+# Each node type, while still root in the launcher's child: drop to its own uid
+# (and group 2100 for the two writers of the vehicle state). Nothing else.
+allow sc_sensor_sim_t   self:ability { setuid:2001 setgid:2001,2100 };
+allow sc_aeb_t          self:ability { setuid:2002 setgid:2002 };
+allow sc_brake_rm_t     self:ability { setuid:2003 setgid:2003,2100 };
+allow sc_steer_rm_t     self:ability { setuid:2004 setgid:2004 };
+allow sc_modem_rm_t     self:ability { setuid:2005 setgid:2005 };
+allow sc_ecall_t        self:ability { setuid:2006 setgid:2006 };
+allow sc_tcu_app_t      self:ability { setuid:2007 setgid:2007 };
+allow sc_infotainment_t self:ability { setuid:2008 setgid:2008 };
+allow sc_ids_t          self:ability { setuid:2009 setgid:2009 };
+allow sc_resp_mgr_t     self:ability { setuid:2010 setgid:2010 };
+
+# Response manager: read another process's session id (helper attribution).
+# DELIBERATELY NOT GRANTED although learned:
+#  - sc_resp_mgr_t signal:9 (it could kill any process of any uid; helpers are
+#    killed through sc_launchd's checked broker instead)
+#  - sc_resp_mgr_t / sc_ids_t signal:0 (across uids kill(pid, 0) then returns
+#    EPERM, which both treat as "alive")
+allow sc_resp_mgr_t self:ability {
+    nonroot
+    getid
+};

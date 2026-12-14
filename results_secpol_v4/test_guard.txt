@@ -1,0 +1,9 @@
+[PASS] unregistered_sender_is_refused_as_undeclared
+[PASS] only_declared_types_pass_the_allowlist
+[PASS] node_keyed_revocation_survives_a_new_pid
+[PASS] safety_arc_is_only_cut_by_an_explicit_entry
+[PASS] control_arcs_are_never_revocable
+[PASS] always_on_safety_arcs_are_never_revocable
+[PASS] corrupt_table_keeps_safety_arcs_only
+[PASS] disabled_guard_allows_everything
+8/8 tests passed

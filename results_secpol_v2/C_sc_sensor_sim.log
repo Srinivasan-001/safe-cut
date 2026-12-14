@@ -1,0 +1,5 @@
+secpol type id 40
+[    53.169] sc_sensor_sim: ready (period 20 ms, crash after 22 s)
+[    53.170] sc_sensor_sim: SENSOR_FRAME -> OK
+[    63.313] sc_sensor_sim: vehicle at standstill (MRM complete)
+[    75.172] sc_sensor_sim: CRASH event -> OK

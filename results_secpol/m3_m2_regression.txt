@@ -1,0 +1,50 @@
+== 0. Unit tests on target
+PASS: test_revtab (15/15 tests passed)
+PASS: test_topo (5/5 tests passed)
+PASS: test_plan (11/11 tests passed)
+PASS: test_audit (10/10 tests passed)
+PASS: test_guard (7/7 tests passed)
+== A. Compromised telematics: IMMOBILIZE while driving
+PASS: planner cut exactly tcu->brake IMMOBILIZE
+PASS: actuator plausibility: IMMOBILIZE not applied while moving
+PASS: plan verified on live telemetry
+     detect-to-contain latency: 30.76 ms
+PASS: operator revocation of safety arc aeb->brake BRAKE_REQ refused
+PASS: IMMOBILIZE frozen at 1 accepted, 18 refused
+PASS: AEB chain alive (SENSOR_FRAME 284->427, STEER_REQ 28->42)
+PASS: TCU keeps BRAKE_STATUS and DATA_UPLINK (graceful degradation)
+PASS: eCall delivered during the incident
+PASS: audit chain intact (audit chain intact: 6 records, head 1d94)
+PASS: tampered audit copy rejected (audit chain BROKEN at line 2)
+== B. Evasion: compromised telematics forks a helper after being cut
+PASS: helper process spawned
+PASS: helper refused by allowlist 25 times (unregistered pid)
+PASS: helper attributed to sc_tcu_app by session id
+PASS: helper killed (escalation L2)
+PASS: each helper escalated once
+PASS: safety chain alive after escalation
+== C. Compromised AEB (safety node): phantom braking -> CONFLICT -> MRM
+PASS: planner reports safety-security CONFLICT
+PASS: minimal-risk maneuver engaged at brake and steering
+PASS: vehicle reached standstill under MRM
+PASS: no cut of a safety arc while the vehicle moved
+PASS: AEB isolated by revocation after the controlled stop
+PASS: phantom BRAKE_REQ from isolated AEB refused
+PASS: eCall still delivered after isolation
+== D. Verifier rollback (fault injection: operator cuts sensor->aeb SENSOR_FRAME)
+PASS: verifier rolled back the safety-breaking cut
+PASS: SENSOR_FRAME flowing again after rollback
+== E. Shared modem stalls non-safety requests; eCall must still be served
+PASS: eCall delivered while DATA_UPLINK stalls (receive-thread pool)
+== F. Detect-to-contain latency, 5 runs (VMware guest: indicative)
+     latencies (ms): 23.56 25.29 27.72 25.79 23.81
+PASS: contain latency median 25.29 ms, max 27.72 ms (<= 250 ms)
+== G. Guard overhead with allowlist + worker pool
+sc_bench: MsgSend round trip, 20000 messages per run (platform timing is indicative)
+[   152.536] sc_bench: guard: revocation table mapped read-only
+[   152.688] sc_bench: guard: revocation table mapped read-only
+  guard decision only : mean 41 ns over 21000 calls
+  guard disabled      : median 2236 ns, p99 23954 ns, max 161682 ns (n=20000)
+  guard enabled       : median 2261 ns, p99 25653 ns, max 173739 ns (n=20000)
+PASS: guard decision mean 41 ns (<= 150 ns)
+== M2 result: 33 passed, 0 failed

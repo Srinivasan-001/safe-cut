@@ -1,0 +1,4 @@
+[  2316.968] sc_resp_mgr: audit chain resumed after 62 records
+[  2316.972] sc_resp_mgr: START     response manager up, table v1  [audit #63 head e507ed410fd02607]
+[  2316.972] sc_resp_mgr: guard: revocation table mapped read-only
+[  2316.972] sc_resp_mgr: ready (revocation table /safecut_revtab v1, audit.log)

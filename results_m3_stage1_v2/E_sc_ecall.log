@@ -1,0 +1,4 @@
+[   645.299] sc_ecall: guard: revocation table mapped read-only
+[   645.299] sc_ecall: ready (modem coid=1073741826)
+[   650.334] sc_ecall: CRASH severity=3: starting eCall
+[   650.335] sc_ecall: eCall DELIVERED

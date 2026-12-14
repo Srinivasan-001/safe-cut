@@ -1,0 +1,14 @@
+secpol type id 39
+[    37.439] sc_resp_mgr: audit chain resumed after 6 records
+[    37.443] sc_resp_mgr: START     response manager up, table v1  [audit #7 head 4aa80f9c6249e3d1]
+[    37.444] sc_resp_mgr: guard: revocation table mapped read-only
+[    37.444] sc_resp_mgr: ready (revocation table /safecut_revtab v1, audit.log)
+[    40.497] sc_resp_mgr: ALERT     R1 suspect=sc_tcu_app pid=1634339 IMMOBILIZE@sc_brake_rm count=1  [audit #8 head 401732d216658526]
+[    40.499] sc_resp_mgr: PLAN      plan 1 CUT sc_tcu_app->sc_brake_rm IMMOBILIZE cost=191 (46 vertices, vehicle moving)  [audit #9 head c300ea977dfd3331]
+[    40.499] sc_resp_mgr: CONTAIN plan=1 latency_ms=30.60 (detect 21.46 + plan/enforce 9.13)
+[    40.502] sc_resp_mgr: ENFORCE   plan 1: 1 entries, table v2  [audit #10 head 0a6807234b792a19]
+[    42.023] sc_resp_mgr: VERIFIED  plan 1: attack refused, all safety chains alive  [audit #11 head d02cf0d0c373fc60]
+[    42.025] sc_resp_mgr: ALERT     R2 suspect=sc_tcu_app pid=1658906 ?@sc_brake_rm count=1  [audit #12 head 13b8517e6512c1f4]
+[    42.029] sc_resp_mgr: ESCALATE  L2 kill sc_tcu_app pid 1658906 (unregistered helper attributed by session): killed  [audit #13 head 820252749d755d29]
+[    42.032] sc_resp_mgr: ALERT     R2 suspect=sc_tcu_app pid=1658906 ?@sc_brake_rm count=1  [audit #14 head b78a963214053a92]
+[    42.032] sc_resp_mgr: helper pid 1658906 of sc_tcu_app already killed; alert merged

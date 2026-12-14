@@ -1,0 +1,19 @@
+[  2304.677] sc_resp_mgr: audit chain resumed after 47 records
+[  2304.681] sc_resp_mgr: START     response manager up, table v1  [audit #48 head 31d91807a7670140]
+[  2304.681] sc_resp_mgr: guard: revocation table mapped read-only
+[  2304.681] sc_resp_mgr: ready (revocation table /safecut_revtab v1, audit.log)
+[  2307.723] sc_resp_mgr: ALERT     R1 suspect=sc_tcu_app pid=7835689 IMMOBILIZE@sc_brake_rm count=1  [audit #49 head 50b77c8f47713e3b]
+[  2307.724] sc_resp_mgr: PLAN      plan 1 CUT sc_tcu_app->sc_brake_rm IMMOBILIZE cost=191 (46 vertices, vehicle moving)  [audit #50 head c73f9b82354215ed]
+[  2307.724] sc_resp_mgr: CONTAIN plan=1 latency_ms=25.68 (detect 21.15 + plan/enforce 4.53)
+[  2307.725] sc_resp_mgr: ENFORCE   plan 1: 1 entries, table v2  [audit #51 head 58122dace8848beb]
+[  2309.246] sc_resp_mgr: VERIFIED  plan 1: attack refused, all safety chains alive  [audit #52 head ff63d7adb0e8b331]
+[  2309.249] sc_resp_mgr: ALERT     R2 suspect=none pid=7860256 ?@sc_brake_rm count=1  [audit #53 head 9ce87eff215d5171]
+[  2309.251] sc_resp_mgr: NOOP      unattributed sender pid 7860256 (already refused by the allowlist)  [audit #54 head a51ae2debaf1bda7]
+[  2309.428] sc_resp_mgr: ALERT     R2 suspect=none pid=7860256 ?@sc_brake_rm count=1  [audit #55 head bad8eef48c1380f6]
+[  2309.432] sc_resp_mgr: NOOP      unattributed sender pid 7860256 (already refused by the allowlist)  [audit #56 head 3642b66bf1bccea7]
+[  2310.438] sc_resp_mgr: ALERT     R2 suspect=none pid=7860256 ?@sc_brake_rm count=1  [audit #57 head 855ab467a22a3e60]
+[  2310.440] sc_resp_mgr: NOOP      unattributed sender pid 7860256 (already refused by the allowlist)  [audit #58 head b89d2845fe9bfb44]
+[  2311.439] sc_resp_mgr: ALERT     R2 suspect=none pid=7860256 ?@sc_brake_rm count=1  [audit #59 head a22028bb91055389]
+[  2311.442] sc_resp_mgr: NOOP      unattributed sender pid 7860256 (already refused by the allowlist)  [audit #60 head 08aa58e8d454bf75]
+[  2312.447] sc_resp_mgr: ALERT     R2 suspect=none pid=7860256 ?@sc_brake_rm count=1  [audit #61 head 979356c70c1cef80]
+[  2312.451] sc_resp_mgr: NOOP      unattributed sender pid 7860256 (already refused by the allowlist)  [audit #62 head 17c87fa3f934bd4c]

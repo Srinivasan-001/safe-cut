@@ -1,0 +1,12 @@
+[PASS] tcu_compromise_cuts_only_immobilize
+[PASS] infotainment_compromise_needs_no_cut
+[PASS] safety_node_compromise_while_moving_is_conflict
+[PASS] aeb_compromise_at_standstill_is_cuttable
+[PASS] sensor_at_standstill_still_conflicts_because_of_ecall
+[PASS] compromised_actuator_is_conflict
+[PASS] extra_goal_from_alert_is_honoured
+[PASS] cut_moves_downstream_through_induction
+[PASS] equal_cost_alternatives_are_deterministic_and_order_independent
+[PASS] rejects_graphs_larger_than_the_vertex_limit
+[PASS] every_single_compromise_yields_a_sound_plan
+11/11 tests passed

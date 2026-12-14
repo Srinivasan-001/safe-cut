@@ -1,0 +1,6 @@
+[   603.596] sc_aeb: guard: revocation table mapped read-only
+[   603.596] sc_aeb: ready (brake coid=1073741826, steer coid=1073741827) ATTACK MODE
+[   606.597] sc_aeb: ATTACK: phantom braking started
+[   606.598] sc_aeb: ATTACK BRAKE_REQ -> OK
+[   614.758] sc_aeb: ATTACK BRAKE_REQ -> Operation not permitted
+[   614.831] sc_aeb: STEER_REQ -> Operation not permitted

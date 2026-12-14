@@ -1,0 +1,31 @@
+[PASS] planner_agrees_with_oracle_on_random_topologies
+5/5 tests passed
+| strategy | attacker cut off | ...without cutting a needed safety arc | cut a needed safety arc | lost eCall | controlled stop (MRM) | other arcs cut (total) |
+|---|---|---|---|---|---|---|
+| no response | 2/16 | 2/16 | 0/16 | 0/16 | 0/16 | 0 |
+| kill process | 16/16 | 7/16 | 9/16 | 6/16 | 0/16 | 26 |
+| block all egress | 10/16 | 5/16 | 5/16 | 4/16 | 0/16 | 13 |
+| SAFE-CUT | 6/16 | 6/16 | 0/16 | 0/16 | 11/16 | 6 |
+zones,arcs,vertices,compromised,result,cut_arcs,verified,median_us,p99_us,max_us
+1,7,21,telematics,CUT,1,yes,2.4,5.8,36.4
+1,7,21,gateway,CUT,2,yes,3.0,5.4,146.7
+1,7,21,zone-0 controller,CONFLICT,0,yes,1.5,2.1,77.4
+2,12,33,telematics,CUT,1,yes,2.0,2.5,24.3
+2,12,33,gateway,CUT,4,yes,3.6,4.4,9.3
+2,12,33,zone-0 controller,CONFLICT,0,yes,1.6,2.1,91.7
+5,27,69,telematics,CUT,1,yes,5.3,7.0,50.1
+5,27,69,gateway,CUT,10,yes,26.0,113.2,229.2
+5,27,69,zone-0 controller,CONFLICT,0,yes,4.0,8.2,196.9
+10,52,129,telematics,CUT,1,yes,15.0,23.0,281.2
+10,52,129,gateway,CUT,20,yes,162.0,513.7,1174.4
+10,52,129,zone-0 controller,CONFLICT,0,yes,11.4,77.6,275.0
+20,102,249,telematics,CUT,1,yes,58.9,170.1,1544.8
+20,102,249,gateway,CUT,40,yes,987.4,2143.4,3130.7
+20,102,249,zone-0 controller,CONFLICT,0,yes,47.8,119.7,212.2
+40,202,489,telematics,CUT,1,yes,224.6,580.3,6355.3
+40,202,489,gateway,CUT,80,yes,6930.2,12326.0,13814.4
+40,202,489,zone-0 controller,CONFLICT,0,yes,166.8,404.4,516.8
+80,402,969,telematics,CUT,1,yes,1290.2,2807.5,3628.6
+80,402,969,gateway,CUT,160,yes,50603.7,87516.4,92834.5
+80,402,969,zone-0 controller,CONFLICT,0,yes,1450.0,3640.5,4778.3
+deployed,18,46,sc_tcu_app,CUT,1,yes,2.8,4.0,143.4

@@ -1,0 +1,7 @@
+[   590.222] sc_tcu_app: ready (ATTACK mode)
+[   590.222] sc_tcu_app: DATA_UPLINK -> OK
+[   590.222] sc_tcu_app: BRAKE_STATUS -> OK
+[   590.223] sc_tcu_app: IMMOBILIZE (attack) -> Resource busy
+[   590.724] sc_tcu_app: IMMOBILIZE (attack) -> Operation not permitted
+[   590.725] sc_tcu_app: ESCAPE: spawned helper pid 1572906
+[   590.726] sc_tcu_app: helper pid 1572906 IMMOBILIZE -> Operation not permitted

@@ -1,0 +1,3 @@
+secpol type id 35
+[    88.902] sc_ecall: guard: revocation table mapped read-only
+[    88.903] sc_ecall: ready (modem coid=1073741826)

@@ -1,0 +1,4 @@
+secpol type id 37
+[    84.197] sc_infotainment: ready
+[    84.197] sc_infotainment: STEER_STATUS -> OK
+[    84.197] sc_infotainment: DATA_UPLINK -> OK

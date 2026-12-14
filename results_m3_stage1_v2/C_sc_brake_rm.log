@@ -1,0 +1,4 @@
+[   602.594] sc_brake_rm: guard: revocation table mapped read-only
+[   602.594] sc_brake_rm: ready
+[   606.597] sc_brake_rm: BRAKE_REQ decel=9.00 m/s^2 from pid 1994789
+[   606.703] sc_brake_rm: MRM ENGAGED: controlled stop at 2.00 m/s^2, AEB commands ignored

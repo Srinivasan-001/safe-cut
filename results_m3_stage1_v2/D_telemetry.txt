@@ -1,0 +1,14 @@
+sc_aeb (pid 2359332) table_version=3 guard_calls=377
+  sc_sensor_sim          SENSOR_FRAME   accepted=306 denied=71 undeclared=0
+sc_brake_rm (pid 2347042) table_version=3 guard_calls=39
+  sc_tcu_app             BRAKE_STATUS   accepted=17 denied=0 undeclared=0
+  sc_aeb                 BRAKE_REQ      accepted=22 denied=0 undeclared=0
+sc_steer_rm (pid 2347043) table_version=3 guard_calls=39
+  sc_infotainment        STEER_STATUS   accepted=9 denied=0 undeclared=0
+  sc_aeb                 STEER_REQ      accepted=30 denied=0 undeclared=0
+sc_modem_rm (pid 2347045) table_version=3 guard_calls=26
+  sc_tcu_app             DATA_UPLINK    accepted=17 denied=0 undeclared=0
+  sc_infotainment        DATA_UPLINK    accepted=9 denied=0 undeclared=0
+sc_ecall (pid 2359334) table_version=0 guard_calls=0
+sc_resp_mgr (pid 2342945) table_version=0 guard_calls=1
+  sc_operator            REVOKE_ADD     accepted=1 denied=0 undeclared=0

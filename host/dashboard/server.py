@@ -66,7 +66,10 @@ class Poller:
         self.updated = 0.0
 
     def ssh_base(self):
-        return ["ssh", "-i", self.key, "-o", "BatchMode=yes", "-o", "ConnectTimeout=8",
+        # -n and stdin=DEVNULL: ssh never reads the console. When the server runs in
+        # a terminal, Windows OpenSSH children that share the console's stdin can hang
+        # (seen as "failed: timed out" on the scenario buttons).
+        return ["ssh", "-n", "-i", self.key, "-o", "BatchMode=yes", "-o", "ConnectTimeout=8",
                 "-o", "MACs=hmac-sha2-256", "-o", "UserKnownHostsFile=" + self.kh,
                 "-o", "ServerAliveInterval=5", "qnxuser@" + self.host]
 
@@ -80,7 +83,8 @@ class Poller:
 
     def _session(self):
         p = subprocess.Popen(self.ssh_base() + [REMOTE_LOOP.format(dir=self.dir)],
-                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                             stderr=subprocess.DEVNULL,
                              text=True, encoding="utf-8", errors="replace")
         block, section = {"TEL": [], "PIDS": [], "RESP": [], "FLAGS": []}, None
         for line in p.stdout:
@@ -141,7 +145,8 @@ class Poller:
         if cmd:
             script += "; " + cmd
         with self.cmd_lock:
-            r = subprocess.run(self.ssh_base() + [script], capture_output=True, text=True,
+            r = subprocess.run(self.ssh_base() + [script], stdin=subprocess.DEVNULL,
+                               capture_output=True, text=True,
                                encoding="utf-8", errors="replace", timeout=60)
         out = "\n".join(l for l in (r.stdout + r.stderr).splitlines()
                         if "post-quantum" not in l and "pq.html" not in l
@@ -187,7 +192,7 @@ def make_handler(poller, topo_json):
             try:
                 code, out = poller.run_scenario(name)
             except subprocess.TimeoutExpired:
-                code, out = -1, "timed out"
+                code, out = -1, "timed out after 60 s (ssh to %s)" % poller.host
             self._send(200, json.dumps({"code": code, "out": out[-2000:]}).encode(),
                        "application/json")
 

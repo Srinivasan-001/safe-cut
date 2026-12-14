@@ -1,9 +1,8 @@
 # SAFE-CUT — Devpost write-up (draft)
 
-> Paste each section into the matching Devpost field. Before submitting:
-> - replace `<VIDEO_URL>` with the video link;
-> - check the category names on the hackathon page. The suggested categories
->   are Automotive & Mobility and Best use of QNX-specific technologies.
+> Paste each section into the matching Devpost field. Before submitting,
+> check the category names on the hackathon page. The suggested categories
+> are Automotive & Mobility and Best use of QNX-specific technologies.
 
 **Tagline (short):** When part of a car is hacked, cut only what the attacker needs — never what safety needs. Built on QNX 8.0.
 
@@ -157,4 +156,4 @@ QNX SDP 8.0 · QNX Neutrino RTOS · C (qcc) · QNX secpol · Python 3 · VMware 
 
 Full comparison: `docs/M3_EVIDENCE.md` §11.
 
-Links: code `https://github.com/Srinivasan-001/safe-cut` · video `<VIDEO_URL>`
+Links: code `https://github.com/Srinivasan-001/safe-cut` · video `https://youtu.be/P_s5XPA2JE0`

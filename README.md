@@ -140,6 +140,8 @@ Screenshots from live runs on the Stage 1 VM:
 - `docs/img/dashboard_scenario_A_telematics_cut.png`;
 - `docs/img/dashboard_scenario_C_conflict_mrm.png`.
 
+Demo video: https://youtu.be/P_s5XPA2JE0
+
 Submission material: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) (3-minute video shot list) and [`docs/DEVPOST_WRITEUP.md`](docs/DEVPOST_WRITEUP.md).
 
 ## What is new, and what is not

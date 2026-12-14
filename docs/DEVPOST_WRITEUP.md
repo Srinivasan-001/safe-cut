@@ -1,7 +1,7 @@
 # SAFE-CUT — Devpost write-up (draft)
 
 > Paste each section into the matching Devpost field. Before submitting:
-> - replace `<REPO_URL>` and `<VIDEO_URL>`;
+> - replace `<VIDEO_URL>` with the video link;
 > - check the category names on the hackathon page. The suggested categories
 >   are Automotive & Mobility and Best use of QNX-specific technologies.
 
@@ -157,4 +157,4 @@ QNX SDP 8.0 · QNX Neutrino RTOS · C (qcc) · QNX secpol · Python 3 · VMware 
 
 Full comparison: `docs/M3_EVIDENCE.md` §11.
 
-Links: code `<REPO_URL>` · video `<VIDEO_URL>`
+Links: code `https://github.com/Srinivasan-001/safe-cut` · video `<VIDEO_URL>`
